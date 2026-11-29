@@ -169,3 +169,10 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Changed: issue #88 items G1 (footer signature without placeholder), G2 (equal-width centred `Segmented`, also the theme switch), G3 (`Spinner`/`Skeleton`, no text-only loading left), D1 (notice icon and text centred), D5 (plain hint, spinner in the button), N1 (mobile menu: pages, theme, account), N2 (`LogOut` icon, confirmation dialog), J1 (legal pages, footer and sign-up links), decisions 74–75.
 - Ran: lint, prettier, typecheck, vitest, build, Playwright (new `e2e/global-ui.spec.ts`, legal pages added to the responsive audit).
 - Remains: the owner fills the contact e-mail in `content/voice-legal.ts`; a competent person reviews the legal text and the hosts' addresses; English versions wait for the i18n wave.
+
+## 26. Visual identity and no indexing — branch `claude/identity-noindex-30b600` (2026-11-29)
+- Changed: `frontend/public/logo.svg`, `app/icon.svg`, `app/favicon.ico`, `public/apple-touch-icon.png` (rendered by `scripts/render-brand-icons.mjs`), `app/opengraph-image.tsx` (`ImageResponse`), `app/lib/site-metadata.ts` (title template, description, Open Graph and Twitter cards, `metadataBase`, icons, `robots` noindex/nofollow) used by `app/layout.tsx`, `X-Robots-Tag` in `next.config.mjs` and in the API `security_headers` middleware, permissive `public/robots.txt`, `docs/BRAND.md`, decisions 76–77.
+- Ran: lint, prettier, typecheck, vitest (103, with `tests/site-metadata.test.ts`), `next build`, Playwright with `e2e/noindex.spec.ts` (header, meta, og:image, icons 200, sitemap 404, robots.txt without Disallow), API pytest on the headers test, ruff.
+- Passed: see the PR for the Playwright counts.
+- Failed before fixing: `ImageResponse` refused a text node split in two by JSX; an explicit `icons.apple` in the metadata silenced the automatic link to `icon.svg` (now listed explicitly).
+- Remains: the header keeps the text wordmark (shared component edited elsewhere); the banner uses the default `next/og` font, not Syne or Unbounded; `logo.svg` and `opengraph-image.tsx` hold the same geometry twice.

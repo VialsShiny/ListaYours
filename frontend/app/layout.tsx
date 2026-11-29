@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Syne, Unbounded } from "next/font/google";
 import "./globals.css";
-import { voice } from "@/content/voice";
 import { AuthProvider } from "@/hooks/use-auth";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Toasts } from "@/components/layout/Toasts";
+import { siteMetadata } from "@/lib/site-metadata";
 import { THEME_BOOT_SCRIPT, THEME_COLORS } from "@/lib/theme";
 
 const inter = Inter({
@@ -27,13 +27,7 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "ListaYours.",
-    template: "%s — ListaYours.",
-  },
-  description: voice.description,
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",
