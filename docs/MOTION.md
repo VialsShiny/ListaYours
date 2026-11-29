@@ -32,7 +32,7 @@ The motion layer implements the 23 animations of the design catalogue
 | 11 | Entrée en cascade | `GiftGrid` cards, landing steps | CSS `@starting-style` | `styles/motion.css` (`.cascade`), `lib/motion.ts` (`cascadeStyle`) |
 | 12 | Soulèvement au survol | `.card` | CSS | `styles/motion.css` |
 | 13 | Bouton qui change d'état | `ReservationControl`, copy-link button | CSS + `useSwapLabel` | `ui/swap-label.tsx`, `hooks/use-swap-label.ts`, `styles/feedback.css` |
-| 14 | Maintenir pour supprimer | `HoldButton` in `GiftRow`, `CategoryRow` | CSS clip-path | `ui/hold-button.tsx`, `styles/dashboard-motion.css` |
+| 14 | Maintenir pour supprimer | removed (decision 75): the dashboard rows swipe left to reveal their actions (`SwipeRow`, `useSwipeReveal`) and deletion is undoable from a toast | CSS transition on release only | `dashboard/SwipeRow.tsx`, `hooks/use-swipe-reveal.ts`, `styles/dashboard-motion.css` |
 | 15 | Secousse d'erreur | `AuthForm` fields | CSS keyframes | `styles/feedback.css` (`.shake`) |
 | 16 | Total qui s'incrémente | `ReservationsTotal` | JS rAF | `hooks/use-count-up.ts` |
 | 17 | Mot géant qui suit la souris | `Hero`, `GiftNavigator` ghost word | JS (native lerp, Motion not added) | `hooks/use-ghost-parallax.ts` |
