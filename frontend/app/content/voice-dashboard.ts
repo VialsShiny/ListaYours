@@ -107,6 +107,23 @@ export const dashboard = {
       legend: "Choisis l'image du cadeau",
       option: (index: number, total: number) => `Image ${index} sur ${total}`,
     },
+    background: {
+      open: "Retirer le fond blanc",
+      close: "Fermer l'outil",
+      intro: "Tout se passe dans ton navigateur : rien n'est envoyé.",
+      keepsUrl: "Le cadeau garde son URL : héberge le PNG où tu veux.",
+      pasteUrl: "Colle ensuite l'adresse du PNG dans le champ URL de l'image.",
+      tolerance: "Tolérance",
+      file: "Ou choisis un fichier de ton ordinateur",
+      loading: "Chargement de l'image…",
+      noSource: "Colle l'URL d'une image ou choisis un fichier.",
+      blocked: "Le site de cette image n'autorise pas sa lecture ici.",
+      blockedHint: "Télécharge l'image, puis choisis ce fichier ci-dessous.",
+      unreadable: "Cette image n'a pas pu être lue.",
+      preview: "Aperçu sur damier : les zones transparentes laissent voir le damier.",
+      download: "Télécharger le PNG",
+      fileName: "image-sans-fond.png",
+    },
   },
   sort: {
     instructions:

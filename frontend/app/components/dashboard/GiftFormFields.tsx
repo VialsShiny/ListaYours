@@ -1,6 +1,7 @@
 "use client";
 
 import { Field } from "@/components/ui/field";
+import { ImageBackgroundTool } from "@/components/dashboard/ImageBackgroundTool";
 import { ImageChoice } from "@/components/dashboard/ImageChoice";
 import { voice } from "@/content/voice";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -67,6 +68,7 @@ export function GiftFormFields({
         value={values.image_url}
         onChange={(url) => set("image_url", url)}
       />
+      <ImageBackgroundTool imageUrl={values.image_url} />
       <div className="grid gap-5 sm:grid-cols-3">
         <Field id="gift-price" label="Prix">
           {(describedBy) => (
