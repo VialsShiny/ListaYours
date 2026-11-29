@@ -23,6 +23,7 @@ export function Toasts() {
           description: "toast-description",
           error: "toast-error",
           success: "toast-success",
+          actionButton: "btn btn-secondary btn-sm toast-action",
         },
       }}
     />

@@ -1,34 +1,29 @@
 @layer components {
-  .hold {
-    position: relative;
-    isolation: isolate;
+  .swipe-row {
     overflow: hidden;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
   }
 
-  .hold-fill {
-    position: absolute;
-    inset: 0;
-    display: inline-flex;
+  .swipe-surface {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    min-width: 0;
     align-items: center;
-    justify-content: center;
-    padding: inherit;
-    background: var(--accent);
-    color: var(--card);
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path var(--hold-release-ms, 200ms) var(--ease-out);
+    gap: 6px;
+    padding-block: 6px;
+    background: var(--card);
+    touch-action: pan-y;
+    transition: transform calc(200ms * var(--move)) var(--ease-out);
   }
 
-  .hold[data-holding="true"] .hold-fill {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path var(--hold-ms, 1200ms) linear;
-  }
-
-  .hold-label,
-  .hold-fill-label {
-    white-space: nowrap;
+  .swipe-actions {
+    position: absolute;
+    inset-block: 0;
+    right: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
   }
 
   .sortable-row {
