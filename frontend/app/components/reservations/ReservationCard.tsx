@@ -4,7 +4,7 @@ import Link from "next/link";
 import { voice } from "@/content/voice";
 import { Button } from "@/components/ui/button";
 import { GiftPhoto } from "@/components/wishlist/GiftPhoto";
-import { formatDate, formatPrice } from "@/lib/format";
+import { formatDate, formatGiftPrice } from "@/lib/format";
 import { safeHttpUrl } from "@/lib/safe-url";
 import type { MyReservation } from "@/lib/types";
 
@@ -20,7 +20,7 @@ type ReservationCardProps = {
  */
 export function ReservationCard({ item, pending, onCancel }: ReservationCardProps) {
   const { gift, wishlist, reservation } = item;
-  const price = formatPrice(gift.price, gift.currency);
+  const price = formatGiftPrice(gift);
   const date = reservation.created_at ? formatDate(reservation.created_at) : "";
   const productUrl = safeHttpUrl(gift.purchase_url);
   return (

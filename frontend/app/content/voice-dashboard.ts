@@ -55,6 +55,8 @@ export const dashboard = {
     remove: "Supprimer",
     visible: "Visible",
     visibleHint: "Un cadeau masqué n'apparaît pas sur la liste.",
+    approximate: "Prix approximatif",
+    approximateHint: "Affiché avec un ~ devant le montant.",
     deleted: (name: string) => `« ${name} » supprimé.`,
     dialogTitle: (name: string) => `Supprimer « ${name} » ?`,
     dialogText: "Il disparaît de la liste, réservations comprises.",

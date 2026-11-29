@@ -35,6 +35,7 @@ describe("giftToFormValues", () => {
       purchase_url: "",
       category_id: "3",
       is_visible: false,
+      is_price_approximate: false,
     });
   });
 });
@@ -59,6 +60,7 @@ describe("giftFormToPayload", () => {
       purchase_url: null,
       category_id: 3,
       is_visible: true,
+      is_price_approximate: false,
     });
   });
 

@@ -14,6 +14,7 @@ from app.db.session import SessionLocal
 from app.middleware import csrf_guard, proxy_gate, security_headers
 from app.purge_deleted_accounts import purge_deleted_accounts
 from app.routers import account, auth, owner_categories, owner_gifts, owner_wishlist, public, reservations, scrape
+from app.services import exchange_rates
 from app.services.errors import ServiceError
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -31,6 +32,12 @@ def _purge_expired_accounts() -> None:
         logger.exception("Account purge skipped")
 
 
+def _warm_up_rates() -> None:
+    """Load the ECB rates once at start so gifts saved during an outage get their EUR amounts."""
+    with SessionLocal() as db:
+        exchange_rates.current_rates(db)
+
+
 async def _purge_daily() -> None:
     while True:
         await asyncio.sleep(PURGE_INTERVAL_SECONDS)
@@ -41,6 +48,8 @@ async def _purge_daily() -> None:
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Single replica, no cron: purge at start-up, then once a day while the process lives."""
     await run_in_threadpool(_purge_expired_accounts)
+    if settings.environment != "test":
+        await run_in_threadpool(_warm_up_rates)
     task = asyncio.create_task(_purge_daily())
     try:
         yield

@@ -21,6 +21,7 @@ HEADER_ALIASES: dict[str, tuple[str, ...]] = {
     "image_url": ("image", "image_url", "photo"),
     "category": ("catégorie", "categorie", "category"),
     "is_visible": ("visible", "is_visible"),
+    "is_price_approximate": ("prix approximatif", "approximatif", "approximate", "is_price_approximate"),
 }
 TRUE_VALUES = {"oui", "yes", "true", "1", "vrai"}
 FALSE_VALUES = {"non", "no", "false", "0", "faux"}
@@ -123,3 +124,13 @@ def parse_visibility(raw: str) -> bool:
     if value in FALSE_VALUES:
         return False
     raise ValueError(f"« {raw} » n'est pas une visibilité valide (oui ou non).")
+
+
+def parse_flag(raw: str) -> bool:
+    """`oui`/`non` style cell, empty meaning no."""
+    value = raw.strip().casefold()
+    if not value or value in FALSE_VALUES:
+        return False
+    if value in TRUE_VALUES:
+        return True
+    raise ValueError(f"« {raw} » n'est pas une valeur valide (oui ou non).")

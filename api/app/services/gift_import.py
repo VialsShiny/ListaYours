@@ -11,8 +11,8 @@ from sqlalchemy.orm import Session
 from app.db.models import Category, Gift, Wishlist
 from app.schemas.gift import GiftCreate
 from app.schemas.gift_import import MAX_IMPORT_CHARS, GiftImportResult, GiftImportRowError
-from app.services import category_service, gift_service
-from app.services.csv_rows import CsvRow, parse_price, parse_visibility, read_rows
+from app.services import category_service, exchange_rates, gift_service
+from app.services.csv_rows import CsvRow, parse_flag, parse_price, parse_visibility, read_rows
 from app.services.errors import Conflict, ServiceError
 
 MAX_CATEGORY_LENGTH = 80
@@ -28,6 +28,7 @@ FIELD_LABELS = {
     "image_url": "L'image",
     "category": "La catégorie",
     "is_visible": "La visibilité",
+    "is_price_approximate": "Le prix approximatif",
 }
 URL_ERRORS = {"url_parsing", "url_scheme", "url_type", "url_syntax_violation", "url_too_long"}
 
@@ -81,6 +82,11 @@ def check_row(row: CsvRow) -> CheckedRow:
         payload["is_visible"] = parse_visibility(values.get("is_visible", ""))
     except ValueError as error:
         return CheckedRow(None, None, GiftImportRowError(row=row.row, field="is_visible", message=str(error)))
+    try:
+        payload["is_price_approximate"] = parse_flag(values.get("is_price_approximate", ""))
+    except ValueError as error:
+        field = "is_price_approximate"
+        return CheckedRow(None, None, GiftImportRowError(row=row.row, field=field, message=str(error)))
     category = values.get("category", "")
     if len(category) > MAX_CATEGORY_LENGTH:
         message = f"La catégorie est trop longue (maximum {MAX_CATEGORY_LENGTH} caractères)."
@@ -137,6 +143,7 @@ def _write(
     category_position = category_service.next_position(db, wishlist)
     gift_position = gift_service.next_position(db, wishlist)
     categories = dict(existing)
+    rates = exchange_rates.current_rates(db)
     try:
         for offset, (key, name) in enumerate(to_create.items()):
             category = Category(wishlist_id=wishlist.id, name=name, position=category_position + offset)
@@ -147,6 +154,7 @@ def _write(
         for offset, (payload, category_name) in enumerate(valid):
             gift = Gift(wishlist_id=wishlist.id, position=gift_position + offset)
             gift_service.apply_changes(gift, payload.model_dump())
+            exchange_rates.apply_eur(gift, rates)
             if category_name is not None:
                 gift.category_id = categories[_category_key(category_name)].id
             db.add(gift)

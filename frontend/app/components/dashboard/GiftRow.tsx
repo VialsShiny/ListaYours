@@ -4,7 +4,7 @@ import { Gift, Pencil, Trash2 } from "lucide-react";
 import { voice } from "@/content/voice";
 import { Toggle } from "@/components/ui/toggle";
 import { SwipeRow } from "@/components/dashboard/SwipeRow";
-import { formatPrice } from "@/lib/format";
+import { formatGiftPrice } from "@/lib/format";
 import { safeHttpUrl } from "@/lib/safe-url";
 import type { OwnerGift } from "@/lib/types";
 
@@ -25,7 +25,7 @@ export function GiftRow({
   onToggleVisibility,
   onConfirmDelete,
 }: GiftRowProps) {
-  const price = formatPrice(gift.price, gift.currency) ?? voice.list.noPrice;
+  const price = formatGiftPrice(gift) ?? voice.list.noPrice;
   const imageUrl = safeHttpUrl(gift.image_url);
   return (
     <SwipeRow
