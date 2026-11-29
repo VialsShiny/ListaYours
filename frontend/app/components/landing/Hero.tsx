@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { voice } from "@/content/voice";
+import { Spinner } from "@/components/feedback/Spinner";
 import { DisplayTitle } from "@/components/layout/DisplayTitle";
 import { MicroLabel } from "@/components/layout/MicroLabel";
 import { SampleCard } from "@/components/landing/SampleCard";
@@ -55,7 +56,7 @@ export function Hero() {
             </Link>
           </div>
           <p role="status" aria-live="polite" className="text-small min-h-5 text-soft">
-            {loading ? copy.searching : null}
+            {loading ? <Spinner size="sm" label={copy.searching} /> : null}
             {!loading && !first && !error ? copy.noList : null}
             {!loading && error ? copy.listError(error) : null}
           </p>
