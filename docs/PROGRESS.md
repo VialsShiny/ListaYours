@@ -170,7 +170,14 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Ran: lint, prettier, typecheck, vitest, build, Playwright (new `e2e/global-ui.spec.ts`, legal pages added to the responsive audit).
 - Remains: the owner fills the contact e-mail in `content/voice-legal.ts`; a competent person reviews the legal text and the hosts' addresses; English versions wait for the i18n wave.
 
-## 26. White-background tool in the gift form — branch `claude/bg-removal-tool-921a5b` (2026-11-29)
+## 26. Visual identity and no indexing — branch `claude/identity-noindex-30b600` (2026-11-29)
+- Changed: `frontend/public/logo.svg`, `app/icon.svg`, `app/favicon.ico`, `public/apple-touch-icon.png` (rendered by `scripts/render-brand-icons.mjs`), `app/opengraph-image.tsx` (`ImageResponse`), `app/lib/site-metadata.ts` (title template, description, Open Graph and Twitter cards, `metadataBase`, icons, `robots` noindex/nofollow) used by `app/layout.tsx`, `X-Robots-Tag` in `next.config.mjs` and in the API `security_headers` middleware, permissive `public/robots.txt`, `docs/BRAND.md`, decisions 76–77.
+- Ran: lint, prettier, typecheck, vitest (103, with `tests/site-metadata.test.ts`), `next build`, Playwright with `e2e/noindex.spec.ts` (header, meta, og:image, icons 200, sitemap 404, robots.txt without Disallow), API pytest on the headers test, ruff.
+- Passed: see the PR for the Playwright counts.
+- Failed before fixing: `ImageResponse` refused a text node split in two by JSX; an explicit `icons.apple` in the metadata silenced the automatic link to `icon.svg` (now listed explicitly).
+- Remains: the header keeps the text wordmark (shared component edited elsewhere); the banner uses the default `next/og` font, not Syne or Unbounded; `logo.svg` and `opengraph-image.tsx` hold the same geometry twice.
+
+## 27. White-background tool in the gift form — branch `claude/bg-removal-tool-921a5b` (2026-11-29)
 - Changed: `lib/remove-white-background.ts` (pure helper on `ImageData`, soft edge), `components/dashboard/ImageBackgroundTool.tsx` (button under the image URL field, tolerance slider, checkerboard preview, PNG download, local file fallback, French CORS message), strings in `content/voice-dashboard.ts`, `.checkerboard` in `styles/dropzone.css`; decision 73. Refs #89 item 3.
 - Ran: see the PR for counts. `tests/remove-white-background.test.ts`, `e2e/background-tool.spec.ts` (300 px, light and dark, through the file input).
 - Failed before fixing: the file input and slider were under the 44 px target rule; `data:` URLs are refused by `safeHttpUrl`, so the e2e uses the file input.
