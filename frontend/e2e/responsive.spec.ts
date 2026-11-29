@@ -19,6 +19,8 @@ const SCREENS: Screen[] = [
   { name: "liste-naviguer", path: "/l/noel?vue=naviguer", role: "visitor" },
   { name: "liste-grille", path: "/l/noel?vue=grille", role: "visitor" },
   { name: "liste-proprietaire", path: "/l/noel?vue=naviguer", role: "owner" },
+  { name: "mentions-legales", path: "/mentions-legales", role: "anonymous" },
+  { name: "confidentialite", path: "/politique-de-confidentialite", role: "anonymous" },
   { name: "introuvable", path: "/page-inexistante", role: "anonymous" },
   { name: "compte", path: "/parametres/compte", role: "visitor" },
   {
@@ -73,6 +75,13 @@ const OVERLAYS: Overlay[] = [
     path: "/tableau-de-bord",
     role: "owner",
     open: (page) => page.getByRole("button", { name: "Ajouter un cadeau" }).first().click(),
+  },
+  {
+    name: "tiroir-import",
+    path: "/tableau-de-bord",
+    role: "owner",
+    open: (page) =>
+      page.getByRole("button", { name: "Importer un CSV" }).locator("visible=true").click(),
   },
   {
     name: "dialogue-annulation",

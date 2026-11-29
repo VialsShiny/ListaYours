@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { voice } from "@/content/voice";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { EmptyState } from "@/components/feedback/EmptyState";
+import { Spinner } from "@/components/feedback/Spinner";
 import { Notice } from "@/components/feedback/Notice";
 import { CategoryBar } from "@/components/wishlist/CategoryBar";
 import { CategorySection } from "@/components/wishlist/CategorySection";
@@ -55,7 +56,7 @@ export function WishlistView({ slug }: { slug: string }) {
       <>
         <WishlistHeaderSkeleton />
         <section className="container pt-12" aria-busy="true">
-          <p className="eyebrow mb-6">{voice.list.loading}</p>
+          <Spinner label={voice.list.loading} className="mb-6 flex justify-center" />
           <GiftGridSkeleton />
         </section>
       </>
