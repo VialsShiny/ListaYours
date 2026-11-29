@@ -17,6 +17,7 @@ from app import limits
 from app.db.base import Base
 from app.db.session import engine, get_db
 from app.main import app
+from app.services import exchange_rates
 
 TestingSession = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
@@ -28,6 +29,17 @@ def database() -> Iterator[None]:
     limits.reset_all()
     yield
     Base.metadata.drop_all(bind=engine)
+
+
+def no_network() -> tuple:
+    raise RuntimeError("the test suite never calls the ECB")
+
+
+@pytest.fixture(autouse=True)
+def offline_rates(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Rates behave as during an ECB outage unless a test installs its own fetcher."""
+    exchange_rates.reset()
+    monkeypatch.setattr(exchange_rates, "fetch_ecb_rates", no_network)
 
 
 @pytest.fixture

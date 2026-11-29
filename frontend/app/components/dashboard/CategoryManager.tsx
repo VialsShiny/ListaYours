@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { CategoryAddForm } from "@/components/dashboard/CategoryAddForm";
 import { CategoryRow } from "@/components/dashboard/CategoryRow";
 import type { OwnerStore } from "@/hooks/use-owner-data";
+import { useUndoDelete } from "@/hooks/use-undo-delete";
 import { deleteCategory, renameCategory, reorderCategories } from "@/lib/api-owner";
 import type { Category, OwnerGift } from "@/lib/types";
 import { sortByPosition } from "@/lib/reorder";
@@ -32,12 +33,18 @@ export function CategoryManager({ store, categories, gifts }: CategoryManagerPro
     void store.run(() => reorderCategories(ids), voice.dashboard.categories.reorderFailed);
   }
 
-  async function remove(category: Category) {
+  const removal = useUndoDelete<Category["id"]>(async (id) => {
     const { ok } = await store.run(
-      () => deleteCategory(category.id),
+      () => deleteCategory(id),
       voice.dashboard.categories.deleteFailed,
     );
-    if (ok) setToConfirm(null);
+    return ok;
+  });
+  const shown = ordered.filter((category) => !removal.pending.includes(category.id));
+
+  function remove(category: Category) {
+    setToConfirm(null);
+    removal.schedule(category.id, voice.dashboard.categories.deleted(category.name));
   }
 
   return (
@@ -50,7 +57,7 @@ export function CategoryManager({ store, categories, gifts }: CategoryManagerPro
         />
       ) : (
         <SortableList
-          ids={ordered.map((category) => category.id)}
+          ids={shown.map((category) => category.id)}
           labelOf={(id) => byId.get(id)?.name ?? ""}
           onReorder={reorder}
           className="panel flex flex-col overflow-hidden"
@@ -71,7 +78,6 @@ export function CategoryManager({ store, categories, gifts }: CategoryManagerPro
                   );
                   return result.ok;
                 }}
-                onDelete={() => void remove(category)}
                 onConfirmDelete={() => setToConfirm(category)}
               />
             );
@@ -83,7 +89,7 @@ export function CategoryManager({ store, categories, gifts }: CategoryManagerPro
         title={toConfirm ? voice.dashboard.categories.dialogTitle(toConfirm.name) : ""}
         description={voice.dashboard.categories.dialogText}
         busy={store.busy}
-        onConfirm={() => toConfirm && void remove(toConfirm)}
+        onConfirm={() => toConfirm && remove(toConfirm)}
         onCancel={() => setToConfirm(null)}
       />
     </div>

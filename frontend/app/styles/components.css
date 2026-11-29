@@ -73,6 +73,12 @@
     padding: var(--space-3) var(--space-5);
   }
 
+  .list-row-compact {
+    gap: 6px;
+    min-height: 56px;
+    padding: 0 var(--space-2) 0 var(--space-3);
+  }
+
   .list-row + .list-row {
     border-top: 1px solid var(--line);
   }

@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.db.models import ROLE_OWNER, Category, Gift, User, Wishlist
 from app.seed.decide import build_description, decide
 from app.seed.models import GiftOutcome, SeedGift, SeedWishlist
+from app.services import exchange_rates
 from app.services.auth_service import hash_password
 from app.services.scrape_service import scrape_with_guards
 
@@ -86,6 +87,7 @@ def upsert_gift(
     row.price = outcome.price
     row.old_price = outcome.old_price
     row.currency = outcome.currency
+    exchange_rates.apply_eur(row, exchange_rates.current_rates(db))
     db.flush()
     return row
 

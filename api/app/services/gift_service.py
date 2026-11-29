@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Category, Gift, Wishlist
 from app.schemas.gift import GiftCreate, GiftUpdate
+from app.services import exchange_rates
 from app.services.category_service import CATEGORY_NOT_FOUND
 from app.services.errors import NotFound, ServiceError
 
@@ -54,6 +55,7 @@ def create_gift(db: Session, wishlist: Wishlist, payload: GiftCreate) -> Gift:
     _check_category(db, wishlist, payload.category_id)
     gift = Gift(wishlist_id=wishlist.id, position=next_position(db, wishlist))
     apply_changes(gift, payload.model_dump())
+    exchange_rates.apply_eur(gift, exchange_rates.current_rates(db))
     db.add(gift)
     db.commit()
     db.refresh(gift)
@@ -66,6 +68,7 @@ def update_gift(db: Session, wishlist: Wishlist, gift_id: uuid.UUID, payload: Gi
     if "category_id" in changes:
         _check_category(db, wishlist, changes["category_id"])
     apply_changes(gift, changes)
+    exchange_rates.apply_eur(gift, exchange_rates.current_rates(db))
     db.commit()
     db.refresh(gift)
     return gift

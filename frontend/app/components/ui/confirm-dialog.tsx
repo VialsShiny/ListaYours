@@ -11,12 +11,15 @@ type ConfirmDialogProps = {
   confirmLabel?: string;
   cancelLabel?: string;
   busy?: boolean;
+  confirmDisabled?: boolean;
+  children?: React.ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
 };
 
 /**
- * Centred confirmation used before destructive actions. The confirm button is the accent one.
+ * Centred confirmation used before destructive actions. The confirm button is the accent one;
+ * `children` sits between the description and the buttons for an extra check, such as a password.
  */
 export function ConfirmDialog({
   open,
@@ -25,6 +28,8 @@ export function ConfirmDialog({
   confirmLabel = "Supprimer",
   cancelLabel = "Garder",
   busy = false,
+  confirmDisabled = false,
+  children,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -42,6 +47,7 @@ export function ConfirmDialog({
           <AlertDialog.Description className="text-secondary text-soft">
             {description}
           </AlertDialog.Description>
+          {children}
           <div className="mt-2 flex gap-2.5">
             <Button variant="secondary" className="flex-1" onClick={onCancel} disabled={busy}>
               {cancelLabel}
@@ -50,7 +56,7 @@ export function ConfirmDialog({
               variant="destructive-fill"
               className="flex-1"
               onClick={onConfirm}
-              disabled={busy}
+              disabled={busy || confirmDisabled}
             >
               {busy ? voice.errors.wait : confirmLabel}
             </Button>

@@ -5,7 +5,7 @@ import { voice } from "@/content/voice";
 import { Accordion } from "@base-ui/react/accordion";
 import { ChevronRight } from "lucide-react";
 import type { ViewerRole } from "@/components/wishlist/ReservationControl";
-import { formatPrice } from "@/lib/format";
+import { formatGiftPrice } from "@/lib/format";
 import type { PublicGift } from "@/lib/types";
 import type { GiftGroup } from "@/lib/wishlist-groups";
 import { formatIndex } from "@/lib/wishlist-navigation";
@@ -81,7 +81,7 @@ export function CategoryAccordion({
                       <span className="shrink-0">
                         {reserved
                           ? voice.list.reservedShort
-                          : (formatPrice(gift.price, gift.currency) ?? voice.list.noPrice)}
+                          : (formatGiftPrice(gift) ?? voice.list.noPrice)}
                       </span>
                     </button>
                   </li>

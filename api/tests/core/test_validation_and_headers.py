@@ -45,6 +45,7 @@ def test_my_reservations_hide_gifts_that_are_no_longer_public(client: TestClient
 def test_security_headers(client: TestClient, visitor: dict) -> None:
     api = client.get("/api/public/wishlists")
     assert api.headers["x-content-type-options"] == "nosniff"
+    assert api.headers["x-robots-tag"] == "noindex, nofollow"
     assert api.headers["cache-control"] == "no-store"
     denied = client.get("/api/account")
     assert denied.status_code == 401 and denied.headers["cache-control"] == "no-store"
