@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { voice } from "@/content/voice";
+import { legal } from "@/content/voice-legal";
 import { MicroLabel } from "@/components/layout/MicroLabel";
 import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 
@@ -46,7 +47,20 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <p className="text-small text-soft">{voice.footer.signature}</p>
+        <div className="flex flex-col gap-1">
+          <p className="text-small text-soft">{voice.footer.signature}</p>
+          <p className="text-small flex flex-wrap gap-x-4 text-soft">
+            <Link href="/mentions-legales" className="inline-flex min-h-11 items-center">
+              {legal.links.mentions}
+            </Link>
+            <Link
+              href="/politique-de-confidentialite"
+              className="inline-flex min-h-11 items-center"
+            >
+              {legal.links.privacy}
+            </Link>
+          </p>
+        </div>
         <ThemeSwitch />
       </div>
     </footer>

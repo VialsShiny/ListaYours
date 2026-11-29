@@ -27,6 +27,7 @@ export function Notice({
     <div
       className={cn(
         "notice",
+        !title && "items-center",
         tone === "success" && "notice-card",
         tone === "error" && "notice-error",
         className,

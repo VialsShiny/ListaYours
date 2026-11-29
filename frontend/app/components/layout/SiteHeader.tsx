@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { voice } from "@/content/voice";
 import { usePathname } from "next/navigation";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { IdentityMenu } from "@/components/layout/IdentityMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useAuth } from "@/hooks/use-auth";
@@ -14,6 +16,8 @@ export function SiteHeader() {
   const { status, user, isOwner, signOut } = useAuth();
   const avatarUrl = useAvatarUrl(user);
   const pathname = usePathname();
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
+  const askSignOut = () => setConfirmingSignOut(true);
   const wishlists = usePublicWishlists();
   const firstSlug = wishlists.data?.[0]?.slug;
   const role: NavRole = isOwner ? "owner" : status === "authenticated" ? "visitor" : "anonymous";
@@ -52,7 +56,7 @@ export function SiteHeader() {
             </Link>
           ))}
           {nav.showSignOut && user ? (
-            <IdentityMenu user={user} avatarUrl={avatarUrl} onSignOut={signOut} />
+            <IdentityMenu user={user} avatarUrl={avatarUrl} onSignOut={askSignOut} />
           ) : null}
         </div>
         <MobileMenu
@@ -60,9 +64,21 @@ export function SiteHeader() {
           pathname={pathname}
           user={nav.showSignOut ? user : null}
           avatarUrl={avatarUrl}
-          onSignOut={signOut}
+          onSignOut={askSignOut}
         />
       </header>
+      <ConfirmDialog
+        open={confirmingSignOut}
+        title={voice.nav.signOutTitle}
+        description={voice.nav.signOutText}
+        confirmLabel={voice.nav.signOutConfirm}
+        cancelLabel={voice.nav.signOutCancel}
+        onConfirm={() => {
+          setConfirmingSignOut(false);
+          signOut();
+        }}
+        onCancel={() => setConfirmingSignOut(false)}
+      />
     </div>
   );
 }
