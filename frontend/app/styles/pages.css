@@ -69,6 +69,12 @@
     }
   }
 
+  .thumb.thumb-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
   @media (max-width: 767px) {
     .section-switch {
       display: flex;

@@ -10,6 +10,7 @@ import { DashboardSectionTitle } from "@/components/dashboard/DashboardSectionTi
 import { GiftFormDrawer } from "@/components/dashboard/GiftFormDrawer";
 import { GiftRow } from "@/components/dashboard/GiftRow";
 import type { OwnerStore } from "@/hooks/use-owner-data";
+import { useUndoDelete } from "@/hooks/use-undo-delete";
 import { deleteGift, reorderGifts, updateGift } from "@/lib/api-owner";
 import { sortByPosition } from "@/lib/reorder";
 import type { Category, OwnerGift } from "@/lib/types";
@@ -53,9 +54,16 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
     );
   }
 
-  async function remove(gift: OwnerGift) {
-    const { ok } = await store.run(() => deleteGift(gift.id), voice.dashboard.gifts.deleteFailed);
-    if (ok) setToConfirm(null);
+  const removal = useUndoDelete<OwnerGift["id"]>(async (id) => {
+    const { ok } = await store.run(() => deleteGift(id), voice.dashboard.gifts.deleteFailed);
+    return ok;
+  });
+
+  const shown = visible.filter((gift) => !removal.pending.includes(gift.id));
+
+  function remove(gift: OwnerGift) {
+    setToConfirm(null);
+    removal.schedule(gift.id, voice.dashboard.gifts.deleted(gift.name));
   }
 
   const openForm = (gift: OwnerGift | null) => setDrawer({ open: true, gift });
@@ -90,7 +98,7 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
       ) : (
         <div className="panel flex flex-col overflow-hidden">
           <SortableList
-            ids={visible.map((gift) => gift.id)}
+            ids={shown.map((gift) => gift.id)}
             labelOf={(id) => byId.get(id)?.name ?? ""}
             onReorder={reorder}
             renderRow={(id) => {
@@ -104,7 +112,6 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
                   busy={store.busy}
                   onEdit={() => openForm(gift)}
                   onToggleVisibility={() => toggleVisibility(gift)}
-                  onDelete={() => void remove(gift)}
                   onConfirmDelete={() => setToConfirm(gift)}
                 />
               );
@@ -136,7 +143,7 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
         title={toConfirm ? voice.dashboard.gifts.dialogTitle(toConfirm.name) : ""}
         description={voice.dashboard.gifts.dialogText}
         busy={store.busy}
-        onConfirm={() => toConfirm && void remove(toConfirm)}
+        onConfirm={() => toConfirm && remove(toConfirm)}
         onCancel={() => setToConfirm(null)}
       />
     </div>

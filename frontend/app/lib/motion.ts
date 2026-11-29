@@ -15,8 +15,6 @@ export const MOTION = {
   cascadeMax: 12,
   lift: 200,
   swap: 200,
-  hold: 1200,
-  holdRelease: 200,
   shake: 320,
   countUp: 900,
   reveal: 560,
