@@ -1,5 +1,6 @@
 "use client";
 
+import { Spinner } from "@/components/feedback/Spinner";
 import { useState } from "react";
 import { voice } from "@/content/voice";
 import ProductCard from "@/components/ProductCard";
@@ -95,13 +96,14 @@ export function ScrapePrefill({ initialUrl, onPrefill }: ScrapePrefillProps) {
           disabled={loading || url.trim() === ""}
           onClick={handleAnalyse}
         >
+          {loading ? <Spinner size="sm" /> : null}
           {loading ? voice.dashboard.gifts.filling : voice.dashboard.gifts.fill}
         </Button>
       </div>
       <StatusMessage
         message={message}
-        tone={state.phase === "error" ? "error" : "info"}
-        className="text-[14px]"
+        tone={state.phase === "error" ? "error" : loading ? "hint" : "info"}
+        className={loading ? undefined : "text-[14px]"}
       />
       {state.phase === "success" ? (
         <div className="flex flex-col gap-3">

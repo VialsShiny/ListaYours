@@ -57,8 +57,8 @@ describe("voice", () => {
     expect(long.map((line) => `${line.path}: ${line.text}`)).toEqual([]);
   });
 
-  it("lists the only placeholder the owner has to fill", () => {
+  it("leaves no first-name placeholder in the copy", () => {
     const placeholders = new Set(lines.flatMap((line) => line.text.match(/\[[A-ZÉ]+\]/g) ?? []));
-    expect(Array.from(placeholders)).toEqual(["[PRÉNOM]"]);
+    expect(Array.from(placeholders)).toEqual([]);
   });
 });

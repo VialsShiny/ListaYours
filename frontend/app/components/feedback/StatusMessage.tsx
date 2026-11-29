@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 type StatusMessageProps = {
   message: string | null | undefined;
-  tone?: "info" | "error";
+  tone?: "info" | "error" | "hint";
   className?: string;
 };
 
@@ -16,12 +16,13 @@ export function StatusMessage({ message, tone = "info", className }: StatusMessa
       aria-live="polite"
       className={cn(
         "text-secondary flex items-center gap-2",
+        tone === "hint" && "text-small",
         tone === "error" ? "font-semibold text-accent" : "text-soft",
         !message && "sr-only",
         className,
       )}
     >
-      {message ? (
+      {message && tone !== "hint" ? (
         <span
           aria-hidden="true"
           className={cn(
