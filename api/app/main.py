@@ -1,17 +1,51 @@
+import asyncio
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
 
 from app.config import get_settings
+from app.db.session import SessionLocal
 from app.middleware import csrf_guard, proxy_gate, security_headers
+from app.purge_deleted_accounts import purge_deleted_accounts
 from app.routers import account, auth, owner_categories, owner_gifts, owner_wishlist, public, reservations, scrape
 from app.services.errors import ServiceError
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
 settings = get_settings()
+logger = logging.getLogger(__name__)
+PURGE_INTERVAL_SECONDS = 24 * 60 * 60
+
+
+def _purge_expired_accounts() -> None:
+    try:
+        with SessionLocal() as db:
+            purge_deleted_accounts(db)
+    except SQLAlchemyError:
+        logger.exception("Account purge skipped")
+
+
+async def _purge_daily() -> None:
+    while True:
+        await asyncio.sleep(PURGE_INTERVAL_SECONDS)
+        await run_in_threadpool(_purge_expired_accounts)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Single replica, no cron: purge at start-up, then once a day while the process lives."""
+    await run_in_threadpool(_purge_expired_accounts)
+    task = asyncio.create_task(_purge_daily())
+    try:
+        yield
+    finally:
+        task.cancel()
 
 
 def docs_options(production: bool) -> dict[str, str | None]:
@@ -28,6 +62,7 @@ app = FastAPI(
     docs_url=docs["docs_url"],
     redoc_url=docs["redoc_url"],
     openapi_url=docs["openapi_url"],
+    lifespan=lifespan,
 )
 
 app.middleware("http")(csrf_guard(settings))
