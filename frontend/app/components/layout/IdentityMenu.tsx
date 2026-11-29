@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "@base-ui/react/menu";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { ThemeMenuGroup } from "@/components/layout/ThemeMenuGroup";
 import { UserAvatar } from "@/components/layout/UserAvatar";
 import { voice } from "@/content/voice";
@@ -52,6 +52,7 @@ export function IdentityMenu({ user, avatarUrl, onSignOut }: IdentityMenuProps) 
             </Menu.LinkItem>
             <Menu.Item className="identity-item" onClick={onSignOut}>
               {voice.nav.signOut}
+              <LogOut className="ml-auto size-4 text-soft" aria-hidden="true" />
             </Menu.Item>
             <ThemeMenuGroup />
           </Menu.Popup>

@@ -5,6 +5,8 @@ import { voice } from "@/content/voice";
 import Link from "next/link";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Spinner } from "@/components/feedback/Spinner";
+import { SkeletonRows } from "@/components/feedback/Skeleton";
 import { Notice } from "@/components/feedback/Notice";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -49,9 +51,7 @@ export function ReservationsView() {
         aside={total ? <ReservationsTotal amount={total.amount} currency={total.currency} /> : null}
       />
       <section className="container flex flex-1 flex-col gap-4 pt-10 md:pt-14">
-        {status === "loading" ? (
-          <p className="text-secondary text-soft">{voice.reservations.checking}</p>
-        ) : null}
+        {status === "loading" ? <Spinner centered label={voice.reservations.checking} /> : null}
         {status === "anonymous" ? (
           <p className="text-secondary text-soft">{voice.reservations.redirect}</p>
         ) : null}
@@ -62,9 +62,7 @@ export function ReservationsView() {
         ) : null}
         {enabled ? (
           <>
-            {list.loading ? (
-              <p className="text-secondary text-soft">{voice.reservations.loading}</p>
-            ) : null}
+            {list.loading ? <SkeletonRows label={voice.reservations.loading} /> : null}
             {list.error ? <ErrorPanel message={list.error} onRetry={list.refetch} /> : null}
             {!list.loading && items.length === 0 && !list.error ? (
               <EmptyState

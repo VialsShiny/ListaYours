@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { Segmented } from "@/components/ui/segmented";
 import { voice } from "@/content/voice";
 import { useTheme } from "@/hooks/use-theme";
 import { THEME_SETTINGS } from "@/lib/theme";
@@ -19,7 +20,14 @@ export function ThemeSwitch({ className }: ThemeSwitchProps) {
       <span id={labelId} className="field-label">
         {voice.theme.label}
       </span>
-      <div role="group" aria-labelledby={labelId} className="segmented theme-switch">
+      <Segmented
+        as="div"
+        role="group"
+        aria-labelledby={labelId}
+        count={THEME_SETTINGS.length}
+        activeIndex={THEME_SETTINGS.indexOf(setting)}
+        className="theme-switch"
+      >
         {THEME_SETTINGS.map((option) => (
           <button
             key={option}
@@ -30,7 +38,7 @@ export function ThemeSwitch({ className }: ThemeSwitchProps) {
             {voice.theme[option]}
           </button>
         ))}
-      </div>
+      </Segmented>
     </div>
   );
 }
