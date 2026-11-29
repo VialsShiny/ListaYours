@@ -164,6 +164,7 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Passed: all of the above; Playwright 235/241 on the full run under load, the 6 timeouts (`liste-naviguer` 390, 1440 and 1280 px dark, `feuille-categories` 390 px, `tiroir-import` 390 px, gift-detail arrow keys) passed on rerun.
 - Failed before fixing: the responsive audit at 320 px (two text buttons overflowed the sheet footer, labels shortened); a first Playwright run reused a sibling checkout's `next dev` on port 3100, hence the `E2E_PORT` variable; one `next build` failed with a webpack error right after the suite and passed on a clean rerun; CI's Node 20 decodes the `windows-1252` label as plain Latin-1 (the euro-sign test failed there only), so the decoder now remaps the 0x80–0x9F range itself.
 - Remains: the Dependabot majors (Next 16, React, TypeScript 7, Node 26), the owner seed and a Northflank health check, as before.
+
 ## 25. Global UI pass: segmented control, loaders, menu, legal pages — branch `claude/iss88-global-810ba6` (2026-11-29)
 - Changed: issue #88 items G1 (footer signature without placeholder), G2 (equal-width centred `Segmented`, also the theme switch), G3 (`Spinner`/`Skeleton`, no text-only loading left), D1 (notice icon and text centred), D5 (plain hint, spinner in the button), N1 (mobile menu: pages, theme, account), N2 (`LogOut` icon, confirmation dialog), J1 (legal pages, footer and sign-up links), decisions 74–75.
 - Ran: lint, prettier, typecheck, vitest, build, Playwright (new `e2e/global-ui.spec.ts`, legal pages added to the responsive audit).
