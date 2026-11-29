@@ -4,9 +4,14 @@ import { GiftCard } from "@/components/wishlist/GiftCard";
 import { GiftPrice } from "@/components/wishlist/GiftPrice";
 import type { PublicGift } from "@/lib/types";
 
+/**
+ * Visible text of a static render: the tags are dropped, the apostrophe entity and the
+ * no-break spaces of Intl are normalised. An assertion helper, not a sanitizer.
+ */
 const text = (html: string) =>
   html
-    .replace(/<[^>]+>/g, "")
+    .split(/<[^>]*>/)
+    .join("")
     .replace(/&#x27;/g, "'")
     .replace(/[\u00a0\u202f]/g, " ");
 
