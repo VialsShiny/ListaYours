@@ -86,6 +86,7 @@ async def security_headers(request: Request, call_next: Next) -> Response:
     """`nosniff` on every response; API responses are never cached unless the route chose its own policy."""
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
     if request.url.path.startswith("/api/"):
         response.headers.setdefault("Cache-Control", "no-store")
     return response
