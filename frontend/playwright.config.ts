@@ -1,9 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
 
 /**
- * Responsive and type checks run against `next dev` on port 3100 with every API call mocked
+ * Responsive and type checks run against `next dev` on port 3100 (`PLAYWRIGHT_PORT` to change it,
+ * so two checkouts can run at once) with every API call mocked
  * (see e2e/fixtures.ts), so they need neither the API nor a database.
  */
 export default defineConfig({
