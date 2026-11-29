@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { MicroLabel } from "@/components/layout/MicroLabel";
 import { CategoryAccordion } from "@/components/wishlist/CategoryAccordion";
 import { CategorySheet } from "@/components/wishlist/CategorySheet";
-import { NavigatorBar } from "@/components/wishlist/NavigatorBar";
+import { GiftActionBar } from "@/components/wishlist/GiftActionBar";
 import { NavigatorCarousel } from "@/components/wishlist/NavigatorCarousel";
 import { NavigatorStage } from "@/components/wishlist/NavigatorStage";
 import { ReservationControl, type ViewerRole } from "@/components/wishlist/ReservationControl";
 import { useGhostParallax } from "@/hooks/use-ghost-parallax";
 import { useGiftNavigator } from "@/hooks/use-gift-navigator";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { safeHttpUrl } from "@/lib/safe-url";
 import type { PublicGift } from "@/lib/types";
 import type { GiftGroup } from "@/lib/wishlist-groups";
 
@@ -28,8 +29,9 @@ type GiftNavigatorProps = {
 };
 
 /**
- * "Naviguer" view: Embla carousel (one gift centred), text column, bottom bar, and the
- * desktop accordion panel or the mobile bottom sheet. The ghost word drifts with the mouse.
+ * "Naviguer" view: Embla carousel (one gift centred), text column, the fixed action bar (with the
+ * categories button and the reservation control on phones), and the desktop accordion panel or
+ * the mobile bottom sheet. The ghost word drifts with the mouse.
  */
 export function GiftNavigator({
   groups,
@@ -85,16 +87,7 @@ export function GiftNavigator({
               if (index !== nav.index) nav.goToIndex(index, "pointer");
             }}
           />
-          <NavigatorBar
-            index={nav.index}
-            total={nav.total}
-            isFirst={nav.isFirst}
-            isLast={nav.isLast}
-            onPrevious={() => nav.previous()}
-            onNext={() => nav.next()}
-            onShowCategory={() => nav.goToGroup(groupKey)}
-            action={control(false, "w-auto min-w-44")}
-          />
+          <p className="navigator-tip text-small text-soft max-lg:hidden">{voice.list.tip}</p>
         </div>
         <aside
           className="navigator-panel material max-lg:hidden"
@@ -110,13 +103,27 @@ export function GiftNavigator({
           />
         </aside>
       </div>
-      <div className="sticky-bar -mx-[16px] mt-6 flex gap-3 lg:hidden">
-        <Button variant="secondary" className="flex-1" onClick={() => setSheetOpen(true)}>
-          {voice.list.categories}
-          <ChevronUp className="size-4" aria-hidden="true" />
-        </Button>
-        {control(true, "flex-[1.4]")}
-      </div>
+      <GiftActionBar
+        index={nav.index}
+        total={nav.total}
+        onPrevious={() => nav.previous()}
+        onNext={() => nav.next()}
+        shareHref={detailHref?.(gift.id)}
+        productUrl={safeHttpUrl(gift.purchase_url)}
+        action={
+          desktop ? (
+            control(false, "flex-1")
+          ) : (
+            <>
+              <Button variant="secondary" className="flex-1" onClick={() => setSheetOpen(true)}>
+                {voice.list.categories}
+                <ChevronUp className="size-4" aria-hidden="true" />
+              </Button>
+              {control(true, "flex-[1.4]")}
+            </>
+          )
+        }
+      />
       <CategorySheet
         open={sheetOpen}
         onOpenChange={setSheetOpen}

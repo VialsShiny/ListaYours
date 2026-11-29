@@ -43,6 +43,7 @@ function render(viewer: ViewerRole, giftId = "2") {
       flat,
       position,
       direction: 0,
+      onStep: () => undefined,
       viewer,
       loginHref: "/connexion",
       pending: false,
@@ -80,7 +81,8 @@ describe("gift detail stage", () => {
     const html = render("owner");
     expect(html).not.toMatch(RESERVATION_WORDS);
     expect(html).not.toContain("data-muted");
-    expect(html).toMatch(/gift-detail-actions"><a [^>]*>Voir le produit<\/a><\/div>/);
+    expect(html).toContain('data-rows="1"');
+    expect(html).toContain("Voir le produit</span>");
     expect(html).toContain("Écharpe");
     expect(html).toContain("02");
   });

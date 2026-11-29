@@ -52,7 +52,7 @@ export function GiftCard({
         <GiftPhoto src={gift.image_url} alt={gift.name} />
       )}
       <div className="card-body flex-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="flex flex-col gap-1">
           <h3 id={titleId} className="display-card line-clamp-3 min-w-0">
             {gift.name}
           </h3>
@@ -62,7 +62,7 @@ export function GiftCard({
             currency={gift.currency}
             muted={reservedByOther}
             withNote={false}
-            className="shrink-0 text-[16px]"
+            className="text-[16px]"
           />
         </div>
         <div className="flex min-h-6 flex-wrap items-center gap-x-3 gap-y-1 text-small">

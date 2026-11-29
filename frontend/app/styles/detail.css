@@ -19,7 +19,7 @@
     container-type: inline-size;
     min-height: calc(100dvh - 92px);
     margin-bottom: -64px;
-    padding-block: var(--space-4) var(--space-7);
+    padding-block: var(--space-4) var(--space-5);
     color: var(--ink);
     background: radial-gradient(circle at 50% 36%, #cf3328 0%, #6e1a13 34%, #0d0d0d 72%);
   }
@@ -27,8 +27,8 @@
   .gift-detail-inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
-    min-height: calc(100dvh - 92px - var(--space-4) - var(--space-7));
+    gap: var(--space-3);
+    min-height: calc(100dvh - 92px - var(--space-4) - var(--space-5));
   }
 
   .gift-detail-top {
@@ -44,32 +44,37 @@
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
   }
 
   .gift-detail-nav ul {
     display: flex;
     gap: var(--space-1);
+    padding: 1px 16px;
   }
 
   .gift-detail-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target);
+    display: block;
     max-width: 12rem;
     padding: 0 14px;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-pill);
     font-size: 14px;
     font-weight: 600;
+    line-height: calc(var(--target) - 2px);
     color: var(--soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: color var(--dur-toggle) var(--ease-out);
+    transition:
+      color var(--dur-toggle) var(--ease-out),
+      background-color var(--dur-toggle) var(--ease-out);
   }
 
   .gift-detail-nav a[aria-current="page"] {
-    color: var(--ink);
-    background: var(--tile);
+    color: var(--on-ink);
+    background: var(--ink);
+    border-color: var(--ink);
   }
 
   .gift-detail-scene {
@@ -78,9 +83,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: var(--space-5);
-    padding-top: var(--space-6);
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
     opacity: 1;
     transform: none;
     transition:
@@ -116,7 +121,7 @@
   .gift-detail-photo {
     position: relative;
     z-index: 1;
-    width: min(100%, 400px);
+    width: min(100%, 400px, 26dvh);
     aspect-ratio: 1;
     display: grid;
     place-items: center;
@@ -127,6 +132,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    border-radius: var(--radius-card);
     transition: opacity var(--dur-toggle) var(--ease-out);
   }
 
@@ -140,55 +146,24 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
     max-width: 60ch;
     text-align: center;
   }
 
-  .gift-detail-bar {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: var(--space-4);
-    justify-items: center;
-  }
-
-  .gift-detail-counter {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .gift-detail-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-    width: 100%;
-  }
-
-  .gift-detail-actions > * {
-    flex: 1 1 10rem;
-  }
-
   @media (min-width: 768px) {
-    .gift-detail-bar {
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
+    .gift-detail-photo {
+      width: min(100%, 400px);
     }
 
-    .gift-detail-bar > :first-child {
-      justify-self: start;
+    .gift-detail-inner {
+      gap: var(--space-6);
     }
 
-    .gift-detail-actions {
-      width: auto;
-      justify-self: end;
-      justify-content: flex-end;
-    }
-
-    .gift-detail-actions > * {
-      flex: 0 0 auto;
+    .gift-detail-scene {
+      justify-content: center;
+      gap: var(--space-5);
+      padding-top: var(--space-6);
     }
   }
 }

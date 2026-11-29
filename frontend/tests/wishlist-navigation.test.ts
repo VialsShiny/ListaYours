@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  activeSection,
+  arrowStep,
   firstIndexOfGroup,
   flattenGroups,
   formatIndex,
@@ -38,5 +40,31 @@ describe("wishlist navigation helpers", () => {
     expect(parseViewMode("grille")).toBe("grille");
     expect(parseViewMode("autre")).toBe("naviguer");
     expect(parseViewMode(null)).toBe("naviguer");
+  });
+
+  it("reads arrow keys unless modified, handled or typed in a field", () => {
+    const key = (overrides: Partial<Parameters<typeof arrowStep>[0]>) =>
+      arrowStep({
+        key: "ArrowRight",
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+        defaultPrevented: false,
+        target: null,
+        ...overrides,
+      });
+    expect(key({})).toBe(1);
+    expect(key({ key: "ArrowLeft" })).toBe(-1);
+    expect(key({ key: "ArrowUp" })).toBeNull();
+    expect(key({ metaKey: true })).toBeNull();
+    expect(key({ defaultPrevented: true })).toBeNull();
+  });
+
+  it("picks the last section scrolled past the offset, else the first", () => {
+    const tops = (...values: number[]) => values.map((top, i) => ({ id: `s${i}`, top }));
+    expect(activeSection(tops(400, 900), 120)).toBe("s0");
+    expect(activeSection(tops(-300, 100, 700), 120)).toBe("s1");
+    expect(activeSection(tops(-900, -300), 120)).toBe("s1");
+    expect(activeSection([], 120)).toBeNull();
   });
 });

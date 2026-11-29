@@ -9,7 +9,7 @@
   .navigator-main {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .navigator-ghost {
@@ -83,6 +83,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    border-radius: var(--radius-card);
     user-select: none;
     transition: opacity var(--dur-toggle) var(--ease-out);
   }
@@ -104,32 +105,23 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
     min-width: 0;
   }
 
   .navigator-title {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(1.75rem, 1.25rem + 1.2vw, 2.125rem);
+    font-size: clamp(1.375rem, 1rem + 2vw, 2.125rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     hyphens: none;
   }
 
   .navigator-price {
     font-size: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
     font-weight: 600;
-  }
-
-  .navigator-bar {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4) 20px;
   }
 
   .navigator-counter {
@@ -144,7 +136,7 @@
     flex-direction: column;
     gap: var(--space-2);
     width: 320px;
-    max-height: calc(100dvh - 160px);
+    max-height: calc(100dvh - 240px);
     padding: var(--space-4);
     border-radius: var(--radius-panel);
     overflow-y: auto;

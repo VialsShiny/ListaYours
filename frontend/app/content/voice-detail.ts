@@ -11,5 +11,6 @@ export const detail = {
   copyFailed: "Copie impossible",
   counter: "Position dans la liste",
   product: "Voir le produit",
+  productShort: "Voir",
   noDescription: "Rien à ajouter, il parle de lui-même.",
 } as const;
