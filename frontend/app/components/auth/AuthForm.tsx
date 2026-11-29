@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { voice } from "@/content/voice";
+import { legal } from "@/content/voice-legal";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -140,6 +141,19 @@ export function AuthForm({ mode }: AuthFormProps) {
           {copy.otherLabel}
         </Link>
       </p>
+      {mode === "register" ? (
+        <p className="text-small text-center text-soft">
+          {legal.links.prefix}{" "}
+          <Link href="/mentions-legales" className="text-link">
+            {legal.links.mentions}
+          </Link>{" "}
+          et{" "}
+          <Link href="/politique-de-confidentialite" className="text-link">
+            {legal.links.privacy}
+          </Link>
+          .
+        </p>
+      ) : null}
       {next !== "/" ? (
         <p className="text-small border-t border-line pt-4 leading-[1.5] text-soft">
           {voice.auth.nextNotice}

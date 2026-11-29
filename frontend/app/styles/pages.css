@@ -71,7 +71,7 @@
 
   @media (max-width: 767px) {
     .section-switch {
-      display: flex;
+      display: grid;
       width: 100%;
     }
 
