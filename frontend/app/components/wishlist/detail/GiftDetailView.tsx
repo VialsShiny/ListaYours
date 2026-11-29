@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { voice } from "@/content/voice";
@@ -8,6 +8,7 @@ import { Spinner } from "@/components/feedback/Spinner";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { GiftDetailStage } from "@/components/wishlist/detail/GiftDetailStage";
 import { useActionToast } from "@/hooks/use-action-toast";
+import { useArrowKeys } from "@/hooks/use-arrow-keys";
 import { useAuth } from "@/hooks/use-auth";
 import { usePublicWishlist } from "@/hooks/use-public-wishlist";
 import { useReservationActions } from "@/hooks/use-reservation-actions";
@@ -16,7 +17,7 @@ import { fireReservationConfetti } from "@/lib/confetti";
 import { detailHref, listHref, locateGift } from "@/lib/gift-detail";
 import { resolveViewer } from "@/lib/viewer";
 import { groupGiftsByCategory } from "@/lib/wishlist-groups";
-import { flattenGroups, shouldIgnoreKey } from "@/lib/wishlist-navigation";
+import { flattenGroups } from "@/lib/wishlist-navigation";
 
 type GiftDetailViewProps = { slug: string; giftId: string };
 
@@ -62,20 +63,15 @@ export function GiftDetailView({ slug, giftId }: GiftDetailViewProps) {
   const positionRef = useRef(position);
   positionRef.current = position;
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (shouldIgnoreKey(event.target)) return;
+  const move = useCallback(
+    (step: -1 | 1) => {
       const current = positionRef.current;
-      const target = event.key === "ArrowLeft" ? current?.previous : current?.next;
-      if (!target) return;
-      event.preventDefault();
-      router.replace(detailHref(slug, target.gift.id, view), { scroll: false });
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [router, slug, view]);
+      const target = step < 0 ? current?.previous : current?.next;
+      if (target) router.replace(detailHref(slug, target.gift.id, view), { scroll: false });
+    },
+    [router, slug, view],
+  );
+  useArrowKeys(move);
 
   if (loading) {
     return (
@@ -106,6 +102,7 @@ export function GiftDetailView({ slug, giftId }: GiftDetailViewProps) {
       flat={flat}
       position={position}
       direction={last.direction}
+      onStep={move}
       viewer={viewer}
       loginHref={loginHref}
       pending={actions.pendingId === flat[position.index].gift.id}

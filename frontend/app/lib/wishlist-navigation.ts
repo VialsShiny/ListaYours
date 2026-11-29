@@ -44,7 +44,35 @@ export function firstIndexOfGroup<G>(flat: FlatGift<G>[], groupKey: string): num
  * True when a keyboard event should be left alone: typing in a field or inside a dialog.
  */
 export function shouldIgnoreKey(target: EventTarget | null): boolean {
-  if (!(target instanceof Element)) return false;
+  if (typeof Element === "undefined" || !(target instanceof Element)) return false;
   if (target.closest("input, textarea, select, [contenteditable], [role='dialog']")) return true;
   return false;
+}
+
+/**
+ * The step a Left/Right key asks for (-1 or 1), or null when the key is something else, is held
+ * with a modifier, or should be left alone (see `shouldIgnoreKey`).
+ */
+export function arrowStep(event: {
+  key: string;
+  altKey: boolean;
+  ctrlKey: boolean;
+  metaKey: boolean;
+  defaultPrevented: boolean;
+  target: EventTarget | null;
+}): -1 | 1 | null {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return null;
+  if (shouldIgnoreKey(event.target)) return null;
+  if (event.key === "ArrowLeft") return -1;
+  if (event.key === "ArrowRight") return 1;
+  return null;
+}
+
+/**
+ * The section the reader is in: the last one whose top has passed `offset`, else the first.
+ */
+export function activeSection(entries: Array<{ id: string; top: number }>, offset: number) {
+  let current: string | null = entries[0]?.id ?? null;
+  for (const entry of entries) if (entry.top <= offset) current = entry.id;
+  return current;
 }

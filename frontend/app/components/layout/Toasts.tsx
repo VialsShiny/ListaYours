@@ -3,7 +3,7 @@
 import { Toaster } from "sonner";
 
 /**
- * Sonner toaster: short enter/exit, stackable, bottom centre, above the mobile sticky bar.
+ * Sonner toaster: short enter/exit, stackable, bottom centre, above the mobile action bar.
  * Movement is dropped by Sonner itself under reduced motion.
  */
 export function Toasts() {
@@ -13,7 +13,7 @@ export function Toasts() {
       duration={3200}
       gap={10}
       offset={16}
-      mobileOffset={{ bottom: 88, left: 16, right: 16 }}
+      mobileOffset={{ bottom: 136, left: 16, right: 16 }}
       toastOptions={{
         unstyled: true,
         classNames: {

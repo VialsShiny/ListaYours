@@ -38,7 +38,7 @@ test("previous, next and arrow keys move between gifts and keep the view mode", 
   page,
 }) => {
   await open(page, "visitor", 1280, "/l/noel/c/4?vue=grille");
-  await page.getByRole("link", { name: "Cadeau suivant" }).click();
+  await page.getByRole("button", { name: "Cadeau suivant" }).click();
   await expect(page).toHaveURL(/\/l\/noel\/c\/7\?vue=grille$/);
   await expect(page.locator(".navigator-counter")).toHaveText(/03\s*\/\s*08/);
   await expect(page.locator("html")).toHaveAttribute("data-modality", "pointer");
@@ -65,6 +65,6 @@ test("the owner sees no reservation state on a reserved gift", async ({ page }) 
 
 test("the anonymous visitor is sent to sign in", async ({ page }) => {
   await open(page, "anonymous", 390, "/l/noel/c/1?vue=naviguer");
-  const reserve = page.locator(".gift-detail-actions").getByRole("link", { name: "Réserver" });
+  const reserve = page.locator(".action-bar").getByRole("link", { name: "Réserver" });
   await expect(reserve).toHaveAttribute("href", /\/connexion\?next=%2Fl%2Fnoel%2Fc%2F1/);
 });

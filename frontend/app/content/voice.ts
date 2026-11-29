@@ -117,7 +117,6 @@ export const voice = {
     taken: "Déjà pris",
     previous: "Cadeau précédent",
     next: "Cadeau suivant",
-    showCategory: "Voir la catégorie",
     tip: "Flèches ← → pour changer de cadeau, ou fais glisser l'image.",
     categories: "Catégories",
     closeCategories: "Fermer les catégories",

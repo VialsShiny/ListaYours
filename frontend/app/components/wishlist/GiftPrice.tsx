@@ -16,6 +16,7 @@ type GiftPriceProps = {
 
 /**
  * Price line. A reduced price turns accent, followed by the old price and a "Prix réduit" note.
+ * Long currencies ("100,00 $AU") wrap inside the line rather than past the card.
  * A price converted from a foreign currency shows the EUR amounts, the original one in small text.
  */
 export function GiftPrice({
@@ -35,7 +36,12 @@ export function GiftPrice({
   const discounted = hasDiscount(eur ?? price, shownOld);
   const current = formatPrice(eur ?? price, shownCurrency, approximate) ?? voice.list.noPrice;
   return (
-    <p className={cn("price flex flex-wrap items-baseline gap-x-2 gap-y-1", className)}>
+    <p
+      className={cn(
+        "price flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 wrap-anywhere",
+        className,
+      )}
+    >
       <span className={cn(discounted && !muted && "price-reduced", muted && "text-soft")}>
         {discounted ? <span className="sr-only">Prix actuel : </span> : null}
         {current}

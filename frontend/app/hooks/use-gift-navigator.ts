@@ -1,14 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useArrowKeys } from "@/hooks/use-arrow-keys";
 import type { PublicGift } from "@/lib/types";
 import type { GiftGroup } from "@/lib/wishlist-groups";
-import {
-  firstIndexOfGroup,
-  flattenGroups,
-  shouldIgnoreKey,
-  stepIndex,
-} from "@/lib/wishlist-navigation";
+import { firstIndexOfGroup, flattenGroups, stepIndex } from "@/lib/wishlist-navigation";
 
 export type NavigatorMotion = "pointer" | "keyboard";
 
@@ -63,18 +59,7 @@ export function useGiftNavigator(groups: GiftGroup<PublicGift>[]) {
     [flat, goToIndex],
   );
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (shouldIgnoreKey(event.target)) return;
-      event.preventDefault();
-      if (event.key === "ArrowLeft") previous("keyboard");
-      else next("keyboard");
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [previous, next]);
+  useArrowKeys((step) => (step < 0 ? previous("keyboard") : next("keyboard")));
 
   return {
     flat,
