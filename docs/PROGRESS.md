@@ -176,3 +176,10 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Passed: see the PR for the Playwright counts.
 - Failed before fixing: `ImageResponse` refused a text node split in two by JSX; an explicit `icons.apple` in the metadata silenced the automatic link to `icon.svg` (now listed explicitly).
 - Remains: the header keeps the text wordmark (shared component edited elsewhere); the banner uses the default `next/og` font, not Syne or Unbounded; `logo.svg` and `opengraph-image.tsx` hold the same geometry twice.
+
+## 27. White-background tool in the gift form — branch `claude/bg-removal-tool-921a5b` (2026-11-29)
+- Changed: `lib/remove-white-background.ts` (pure helper on `ImageData`, soft edge), `components/dashboard/ImageBackgroundTool.tsx` (button under the image URL field, tolerance slider, checkerboard preview, PNG download, local file fallback, French CORS message), strings in `content/voice-dashboard.ts`, `.checkerboard` in `styles/dropzone.css`; decision 73. Refs #89 item 3.
+- Ran: see the PR for counts. `tests/remove-white-background.test.ts`, `e2e/background-tool.spec.ts` (300 px, light and dark, through the file input).
+- Failed before fixing: the file input and slider were under the 44 px target rule; `data:` URLs are refused by `safeHttpUrl`, so the e2e uses the file input.
+- Remains: URLs need CORS headers from the image host (otherwise the file fallback); images are capped at 2048 px on the longest side.
+
