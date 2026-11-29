@@ -1,8 +1,8 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Boolean, ForeignKey, Integer, Numeric, String, Text, Uuid
+from sqlalchemy import Boolean, Date, ForeignKey, Integer, Numeric, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -25,6 +25,10 @@ class Gift(Base):
     price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     old_price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="EUR")
+    price_eur: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    old_price_eur: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    rate_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    is_price_approximate: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     purchase_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     is_visible: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     position: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

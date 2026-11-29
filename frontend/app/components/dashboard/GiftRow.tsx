@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { Toggle } from "@/components/ui/toggle";
 import { SortableRow } from "@/components/dashboard/SortableRow";
-import { formatPrice } from "@/lib/format";
+import { formatGiftPrice } from "@/lib/format";
 import { safeHttpUrl } from "@/lib/safe-url";
 import type { OwnerGift } from "@/lib/types";
 
@@ -29,7 +29,7 @@ export function GiftRow({
   onDelete,
   onConfirmDelete,
 }: GiftRowProps) {
-  const price = formatPrice(gift.price, gift.currency) ?? voice.list.noPrice;
+  const price = formatGiftPrice(gift) ?? voice.list.noPrice;
   const imageUrl = safeHttpUrl(gift.image_url);
   return (
     <SortableRow

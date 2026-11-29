@@ -106,6 +106,14 @@ export function GiftFormFields({
           )}
         </Field>
       </div>
+      <Toggle
+        id="gift-approximate"
+        size="sm"
+        label={voice.dashboard.gifts.approximate}
+        hint={voice.dashboard.gifts.approximateHint}
+        checked={values.is_price_approximate}
+        onChange={(checked) => set("is_price_approximate", checked)}
+      />
       <Field id="gift-url" label="URL d'achat">
         {(describedBy) => (
           <Input

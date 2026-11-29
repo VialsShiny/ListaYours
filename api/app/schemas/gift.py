@@ -44,6 +44,7 @@ class GiftBase(BaseModel):
     purchase_url: BoundedUrl | None = None
     category_id: uuid.UUID | None = None
     is_visible: bool = True
+    is_price_approximate: bool = False
 
 
 class GiftCreate(GiftBase):
@@ -62,8 +63,9 @@ class GiftUpdate(BaseModel):
     purchase_url: BoundedUrl | None = None
     category_id: uuid.UUID | None = None
     is_visible: bool | None = None
+    is_price_approximate: bool | None = None
 
-    @field_validator("name", "description", "currency", "is_visible", mode="before")
+    @field_validator("name", "description", "currency", "is_visible", "is_price_approximate", mode="before")
     @classmethod
     def required_fields_cannot_be_null(cls, value: Any, info: ValidationInfo) -> Any:
         if value is None:
@@ -82,10 +84,13 @@ class GiftCore(BaseModel):
     price: Decimal | None
     old_price: Decimal | None
     currency: str
+    price_eur: Decimal | None
+    old_price_eur: Decimal | None
+    is_price_approximate: bool
     purchase_url: str | None
     position: int
 
-    @field_serializer("price", "old_price")
+    @field_serializer("price", "old_price", "price_eur", "old_price_eur")
     def serialize_money(self, value: Decimal | None) -> str | None:
         return None if value is None else f"{value:.2f}"
 

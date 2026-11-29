@@ -22,20 +22,52 @@ export function normalizeCurrency(currency: string | null | undefined): string {
 }
 
 /**
- * Formats a price in French ("199,00 €"). Returns `null` for missing or invalid prices.
+ * Formats a price in French ("199,00 €", "~ 45,00 €" when approximate). Returns `null` for
+ * missing or invalid prices.
  */
 export function formatPrice(
   value: string | number | null | undefined,
   currency: string | null | undefined = "EUR",
+  approximate = false,
 ): string | null {
   const amount = parsePrice(value);
   if (amount === null) return null;
   const code = normalizeCurrency(currency);
+  let formatted: string;
   try {
-    return new Intl.NumberFormat("fr-FR", { style: "currency", currency: code }).format(amount);
+    formatted = new Intl.NumberFormat("fr-FR", { style: "currency", currency: code }).format(
+      amount,
+    );
   } catch {
-    return `${new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2 }).format(amount)} ${code}`;
+    formatted = `${new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2 }).format(amount)} ${code}`;
   }
+  return approximate ? `~ ${formatted}` : formatted;
+}
+
+export type PricedGift = {
+  price: string | number | null | undefined;
+  currency: string | null | undefined;
+  price_eur?: string | null;
+  is_price_approximate?: boolean;
+};
+
+/**
+ * The EUR amount computed by the API when the shop's currency is not the euro, else `null`.
+ */
+export function eurAmount(gift: PricedGift): string | null {
+  if (normalizeCurrency(gift.currency) === "EUR") return null;
+  return parsePrice(gift.price_eur) === null ? null : (gift.price_eur ?? null);
+}
+
+/**
+ * The price a reader should see: the EUR amount when converted, the original otherwise, with the
+ * `~` of an approximate price.
+ */
+export function formatGiftPrice(gift: PricedGift): string | null {
+  const eur = eurAmount(gift);
+  return eur === null
+    ? formatPrice(gift.price, gift.currency, gift.is_price_approximate)
+    : formatPrice(eur, "EUR", gift.is_price_approximate);
 }
 
 /**

@@ -11,6 +11,7 @@ export type GiftFormValues = {
   purchase_url: string;
   category_id: string;
   is_visible: boolean;
+  is_price_approximate: boolean;
 };
 
 export const EMPTY_GIFT_FORM: GiftFormValues = {
@@ -23,6 +24,7 @@ export const EMPTY_GIFT_FORM: GiftFormValues = {
   purchase_url: "",
   category_id: "",
   is_visible: true,
+  is_price_approximate: false,
 };
 
 function blankToNull(value: string): string | null {
@@ -56,6 +58,7 @@ export function giftToFormValues(gift: OwnerGift): GiftFormValues {
     category_id:
       gift.category_id === null || gift.category_id === undefined ? "" : String(gift.category_id),
     is_visible: gift.is_visible ?? true,
+    is_price_approximate: gift.is_price_approximate ?? false,
   };
 }
 
@@ -76,6 +79,7 @@ export function giftFormToPayload(values: GiftFormValues): GiftPayload {
     category_id:
       categoryId === "" ? null : /^\d+$/.test(categoryId) ? Number(categoryId) : categoryId,
     is_visible: values.is_visible,
+    is_price_approximate: values.is_price_approximate,
   };
 }
 

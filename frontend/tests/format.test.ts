@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  eurAmount,
   formatCounter,
+  formatGiftPrice,
   formatPrice,
   formatPriceLine,
   hasDiscount,
@@ -62,5 +64,38 @@ describe("formatPriceLine / formatCounter", () => {
     expect(formatCounter(7)).toBe("007");
     expect(formatCounter(123)).toBe("123");
     expect(formatCounter(-1)).toBe("000");
+  });
+});
+
+describe("formatGiftPrice / eurAmount", () => {
+  const foreign = { price: "75.00", currency: "AUD", price_eur: "45.02" };
+
+  it("shows the EUR amount when the shop currency is not the euro", () => {
+    expect(eurAmount(foreign)).toBe("45.02");
+    expect(nbsp(formatGiftPrice(foreign) ?? "")).toBe("45,02 €");
+  });
+
+  it("keeps the original price when there is no conversion or the currency is EUR", () => {
+    expect(eurAmount({ price: "75.00", currency: "AUD", price_eur: null })).toBeNull();
+    expect(nbsp(formatGiftPrice({ price: "75.00", currency: "AUD" }) ?? "")).toBe("75,00 $AU");
+    expect(eurAmount({ price: "10.00", currency: "EUR", price_eur: "9.00" })).toBeNull();
+    expect(nbsp(formatGiftPrice({ price: "10.00", currency: "EUR" }) ?? "")).toBe("10,00 €");
+  });
+
+  it("prefixes approximate prices with a tilde", () => {
+    expect(nbsp(formatPrice("45", "EUR", true) ?? "")).toBe("~ 45,00 €");
+    expect(nbsp(formatGiftPrice({ ...foreign, is_price_approximate: true }) ?? "")).toBe(
+      "~ 45,02 €",
+    );
+    expect(
+      formatGiftPrice({ price: null, currency: "EUR", is_price_approximate: true }),
+    ).toBeNull();
+  });
+
+  it("falls back to the code for currencies Intl does not know", () => {
+    expect(nbsp(formatPrice("12", "XTS") ?? "")).toBe("12,00 XTS");
+    expect(nbsp(formatGiftPrice({ price: "12", currency: "sek", price_eur: "1.09" }) ?? "")).toBe(
+      "1,09 €",
+    );
   });
 });

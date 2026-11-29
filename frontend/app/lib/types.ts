@@ -39,6 +39,9 @@ export type PublicGift = {
   price: string | null;
   old_price: string | null;
   currency: string;
+  price_eur?: string | null;
+  old_price_eur?: string | null;
+  is_price_approximate?: boolean;
   purchase_url: string | null;
   position: number;
   is_reserved: boolean;
@@ -83,6 +86,9 @@ export type OwnerGift = {
   price: string | null;
   old_price: string | null;
   currency: string;
+  price_eur?: string | null;
+  old_price_eur?: string | null;
+  is_price_approximate?: boolean;
   purchase_url: string | null;
   position: number;
   is_visible: boolean;
@@ -110,6 +116,7 @@ export type GiftPayload = {
   purchase_url?: string | null;
   category_id?: number | string | null;
   is_visible?: boolean;
+  is_price_approximate?: boolean;
 };
 
 export type ScrapeStrategy = "HTTPX" | "PLAYWRIGHT";

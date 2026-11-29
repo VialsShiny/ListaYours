@@ -87,6 +87,9 @@ export function GiftDetailStage({
               price={gift.price}
               oldPrice={gift.old_price}
               currency={gift.currency}
+              priceEur={gift.price_eur}
+              oldPriceEur={gift.old_price_eur}
+              approximate={gift.is_price_approximate}
               muted={muted}
               className="navigator-price justify-center"
             />
