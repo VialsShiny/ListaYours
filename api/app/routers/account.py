@@ -4,18 +4,19 @@ from starlette.concurrency import run_in_threadpool
 from app.config import get_settings
 from app.deps import CurrentUser, DbSession
 from app.limits import account_rate_limit
-from app.schemas.account import PasswordChange, ProfileUpdate
+from app.schemas.account import AccountDelete, PasswordChange, ProfileUpdate
 from app.schemas.auth import UserOut
 from app.services.account_service import (
     change_password,
     clear_avatar,
+    delete_account,
     require_avatar,
     set_avatar,
     update_profile,
 )
 from app.services.auth_service import create_access_token
 from app.utils.images import AVATAR_MEDIA_TYPE, MAX_AVATAR_BYTES, TOO_HEAVY
-from app.utils.session import set_session_cookie
+from app.utils.session import clear_session_cookie, set_session_cookie
 
 router = APIRouter(prefix="/api/account", tags=["account"])
 protected = [Depends(account_rate_limit)]
@@ -49,6 +50,14 @@ def read_account(user: CurrentUser) -> UserOut:
 @router.patch("", response_model=UserOut, dependencies=protected)
 def update_account(payload: ProfileUpdate, user: CurrentUser, db: DbSession) -> UserOut:
     return UserOut.model_validate(update_profile(db, user, payload))
+
+
+@router.delete("", status_code=status.HTTP_204_NO_CONTENT, dependencies=protected)
+def delete_own_account(payload: AccountDelete, user: CurrentUser, db: DbSession) -> Response:
+    delete_account(db, user, payload)
+    response = Response(status_code=status.HTTP_204_NO_CONTENT)
+    clear_session_cookie(response, get_settings())
+    return response
 
 
 @router.post("/password", status_code=status.HTTP_204_NO_CONTENT, dependencies=protected)

@@ -14,6 +14,10 @@ export function changePassword(current: string, next: string): Promise<void> {
   });
 }
 
+export function deleteAccount(password: string): Promise<void> {
+  return apiFetch<void>("/api/account", { method: "DELETE", session: true, body: { password } });
+}
+
 export function uploadAvatar(image: Blob): Promise<User> {
   return apiFetch<User>("/api/account/avatar", { method: "PUT", session: true, body: image });
 }

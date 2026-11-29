@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db.models import ROLE_OWNER, ROLE_VISITOR, User
+from app.db.types import utcnow
 from app.schemas.auth import RegisterRequest
 from app.services.errors import ServiceError
 from app.services.wishlist_service import create_default_wishlist
@@ -19,6 +20,7 @@ TOKEN_ALGORITHM = "HS256"
 REQUIRED_CLAIMS = ["exp", "iat", "sub", "iss", "ver"]
 EMAIL_TAKEN = "Un compte existe déjà avec cet e-mail."
 BAD_CREDENTIALS = "E-mail ou mot de passe incorrect."
+DELETION_GRACE = timedelta(days=30)
 
 
 class AuthError(ServiceError):
@@ -117,11 +119,19 @@ def register_user(db: Session, payload: RegisterRequest) -> User:
 
 
 def authenticate(db: Session, email: str, password: str) -> User:
-    """Check credentials; an unknown e-mail still costs one bcrypt comparison so timing does not reveal accounts."""
+    """Check credentials; an unknown e-mail still costs one bcrypt comparison so timing does not reveal accounts.
+
+    Logging in within the grace period cancels a pending account deletion; after it the account is as good as gone.
+    """
     user = db.scalar(select(User).where(User.email == email.strip().lower()))
     password_ok = verify_password(password, user.password_hash if user else DUMMY_HASH)
     if user is None or not password_ok:
         raise AuthError(BAD_CREDENTIALS, 401)
+    if user.deleted_at is not None:
+        if user.deleted_at < utcnow() - DELETION_GRACE:
+            raise AuthError(BAD_CREDENTIALS, 401)
+        user.deleted_at = None
+        db.commit()
     return user
 
 

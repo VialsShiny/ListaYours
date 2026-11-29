@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -8 124 124" role="img" aria-label="ListaYours">
+  <style>
+    :root { --ink: #0d0d0d; --bg: #fafafa; --accent: #cf3328; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #f2f2f2; --bg: #121212; --accent: #ff6b5f; } }
+  </style>
+  <g fill="none" stroke="var(--ink)" stroke-width="12">
+    <path d="M18 12V68H52" />
+    <path d="M64 12L82 38L100 12M82 38V68" />
+  </g>
+  <g fill="var(--bg)" stroke="var(--bg)" stroke-width="8" stroke-linejoin="round">
+    <rect x="46" y="66" width="32" height="28" rx="2" />
+    <rect x="42" y="54" width="40" height="12" rx="2" />
+  </g>
+  <g fill="var(--ink)">
+    <rect x="46" y="66" width="32" height="28" rx="2" />
+    <rect x="42" y="54" width="40" height="12" rx="2" />
+  </g>
+  <g fill="var(--accent)">
+    <rect x="59" y="54" width="6" height="40" />
+    <path d="M62 54C52 50 48 42 56 42c4 0 6 6 6 12 0-6 2-12 6-12 8 0 4 8-6 12Z" />
+  </g>
+</svg>

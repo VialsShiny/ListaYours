@@ -1,11 +1,12 @@
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db.models import User
-from app.schemas.account import PasswordChange, ProfileUpdate
+from app.db.models import Reservation, User
+from app.db.types import utcnow
+from app.schemas.account import AccountDelete, PasswordChange, ProfileUpdate
 from app.services.auth_service import EMAIL_TAKEN, hash_password, revoke_sessions, verify_password
 from app.services.db import commit_or_conflict
 from app.services.errors import Conflict, ServiceError
@@ -16,6 +17,7 @@ OWNER_EMAIL_FIXED = "L'e-mail du propriétaire est fixé par la configuration."
 WRONG_PASSWORD = "Mot de passe actuel incorrect."
 PASSWORD_REQUIRED = "Le mot de passe actuel est requis pour changer d'e-mail."
 NO_AVATAR = "Pas de photo pour ce compte."
+OWNER_UNDELETABLE = "Le compte du propriétaire est lié à la configuration du site et ne peut pas être supprimé."
 
 
 class AccountError(ServiceError):
@@ -88,3 +90,18 @@ def require_avatar(user: User) -> bytes:
     if user.avatar is None:
         raise AccountError(NO_AVATAR, 404)
     return user.avatar
+
+
+def delete_account(db: Session, user: User, payload: AccountDelete) -> None:
+    """Soft-delete: the account is deactivated and every session revoked at once, the reservations are released
+    now, the picture is dropped; the row itself is purged after the grace period (see `app.purge_deleted_accounts`)."""
+    if not verify_password(payload.password, user.password_hash):
+        raise AccountError(WRONG_PASSWORD, 400)
+    if user.is_owner:
+        raise Conflict(OWNER_UNDELETABLE)
+    db.execute(delete(Reservation).where(Reservation.visitor_id == user.id))
+    user.deleted_at = utcnow()
+    user.avatar = None
+    user.avatar_updated_at = None
+    revoke_sessions(user)
+    db.commit()

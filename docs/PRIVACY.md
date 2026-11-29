@@ -12,6 +12,9 @@ The rule is enforced in the API and in the data layer, never in CSS or by filter
 - Reservations are deleted by database cascade when a gift is deleted; the owner's response is the same `204`
   whether or not the gift was reserved.
 - Reserving or cancelling never writes to `gifts` (no `updated_at` change, no counters).
+- Deleting a visitor account (`DELETE /api/account`) deletes its reservations in the same transaction, so the gifts
+  become available at once; the user row is kept 30 days with `deleted_at` set (a login in that window restores it)
+  and is then purged by `app.purge_deleted_accounts`. The owner account cannot be deleted.
 
 ## API layer
 

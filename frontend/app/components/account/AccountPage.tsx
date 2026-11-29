@@ -2,17 +2,18 @@
 
 import { voice } from "@/content/voice";
 import { AvatarForm } from "@/components/account/AvatarForm";
+import { DeleteAccountForm } from "@/components/account/DeleteAccountForm";
 import { PasswordForm } from "@/components/account/PasswordForm";
 import { ProfileForm } from "@/components/account/ProfileForm";
 import { DashboardSectionTitle } from "@/components/dashboard/DashboardSectionTitle";
 import type { User } from "@/lib/types";
 
-type AccountPageProps = { user: User };
+type AccountPageProps = { user: User; onLeave: () => void };
 
 /**
- * Three independent sections, each with its own save and feedback.
+ * Four independent sections, each with its own save and feedback; the last one deletes the account.
  */
-export function AccountPage({ user }: AccountPageProps) {
+export function AccountPage({ user, onLeave }: AccountPageProps) {
   const sections = [
     {
       id: "identite",
@@ -31,6 +32,12 @@ export function AccountPage({ user }: AccountPageProps) {
       index: "#03",
       title: voice.account.sections.password,
       form: <PasswordForm />,
+    },
+    {
+      id: "suppression",
+      index: "#04",
+      title: voice.account.sections.delete,
+      form: <DeleteAccountForm onLeave={onLeave} />,
     },
   ];
 
