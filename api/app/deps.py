@@ -37,7 +37,7 @@ def get_optional_user(
     if claims is None:
         return None
     user = get_user(db, claims.user_id)
-    if user is None or user.token_version != claims.version:
+    if user is None or user.deleted_at is not None or user.token_version != claims.version:
         return None
     return user
 

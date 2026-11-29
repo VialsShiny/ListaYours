@@ -24,6 +24,7 @@ class User(Base):
     avatar: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
     avatar_updated_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True)
     token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    deleted_at: Mapped[datetime | None] = mapped_column(UtcDateTime, nullable=True, index=True)
 
     @property
     def is_owner(self) -> bool:

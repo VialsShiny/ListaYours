@@ -21,3 +21,9 @@ class PasswordChange(BaseModel):
 
     current_password: CurrentPassword
     new_password: Password
+
+
+class AccountDelete(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    password: CurrentPassword

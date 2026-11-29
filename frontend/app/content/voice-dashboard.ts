@@ -37,8 +37,7 @@ export const dashboard = {
     reorder: (name: string) => `Réordonner ${name}`,
     count: (count: number) => `${count} ${count > 1 ? "cadeaux" : "cadeau"}`,
     remove: "Supprimer",
-    hold: (name: string) =>
-      `Maintenir 1 seconde pour supprimer ${name} ; ses cadeaux iront dans Autres`,
+    deleted: (name: string) => `« ${name} » supprimée.`,
     dialogTitle: (name: string) => `Supprimer « ${name} » ?`,
     dialogText: "Ses cadeaux iront dans « Autres ».",
     createFailed: "La catégorie n'a pas été créée.",
@@ -58,8 +57,7 @@ export const dashboard = {
     visibleHint: "Un cadeau masqué n'apparaît pas sur la liste.",
     approximate: "Prix approximatif",
     approximateHint: "Affiché avec un ~ devant le montant.",
-    hold: (name: string) =>
-      `Maintenir 1 seconde pour supprimer ${name} ; les réservations seront perdues`,
+    deleted: (name: string) => `« ${name} » supprimé.`,
     dialogTitle: (name: string) => `Supprimer « ${name} » ?`,
     dialogText: "Il disparaît de la liste, réservations comprises.",
     reorderFailed: "L'ordre n'a pas été enregistré.",
@@ -124,6 +122,10 @@ export const dashboard = {
       download: "Télécharger le PNG",
       fileName: "image-sans-fond.png",
     },
+  },
+  rows: {
+    menu: (name: string) => `Actions pour ${name}`,
+    undo: "Annuler",
   },
   sort: {
     instructions:
