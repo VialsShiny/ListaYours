@@ -5,6 +5,7 @@ import Link from "next/link";
 import { voice } from "@/content/voice";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
+import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 import { MobileIdentity } from "@/components/layout/MobileIdentity";
 import { isActiveHref, type NavModel } from "@/lib/nav-links";
 import type { User } from "@/lib/types";
@@ -18,8 +19,8 @@ type MobileMenuProps = {
 };
 
 /**
- * Full-screen menu under 768px: the signed-in identity on top, large links separated by hairlines,
- * sign-in actions at the bottom for anonymous readers.
+ * Full-screen menu under 768px: large links separated by hairlines first, then the theme, then
+ * the signed-in identity (or the sign-in actions for anonymous readers) at the bottom.
  * Base UI's Dialog provides the focus trap, Escape and scroll lock; the menu closes on navigation.
  */
 export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: MobileMenuProps) {
@@ -44,17 +45,6 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
               <X className="size-4" aria-hidden="true" />
             </Dialog.Close>
           </div>
-          {user ? (
-            <MobileIdentity
-              user={user}
-              avatarUrl={avatarUrl}
-              onNavigate={() => setOpen(false)}
-              onSignOut={() => {
-                setOpen(false);
-                onSignOut();
-              }}
-            />
-          ) : null}
           <nav aria-label={voice.nav.navLabel} className="flex flex-1 flex-col px-1 pt-6">
             <ul className="flex flex-col">
               {nav.links.map((item) => (
@@ -76,6 +66,18 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
               ))}
             </ul>
           </nav>
+          <ThemeSwitch className="hairline pt-4 pb-2" />
+          {user ? (
+            <MobileIdentity
+              user={user}
+              avatarUrl={avatarUrl}
+              onNavigate={() => setOpen(false)}
+              onSignOut={() => {
+                setOpen(false);
+                onSignOut();
+              }}
+            />
+          ) : null}
           <div className="flex flex-col gap-3 pt-6">
             {nav.actions.map((item, index) => (
               <Link

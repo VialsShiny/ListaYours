@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { voice } from "@/content/voice";
 import Link from "next/link";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Spinner } from "@/components/feedback/Spinner";
 import { Notice } from "@/components/feedback/Notice";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionSwitch } from "@/components/dashboard/SectionSwitch";
@@ -54,7 +55,7 @@ export function OwnerDashboard() {
 
       {store.loading && !store.data ? (
         <section className="container pt-12" aria-busy="true">
-          <p className="eyebrow mb-6">{voice.dashboard.loading}</p>
+          <Spinner label={voice.dashboard.loading} className="mb-6 flex justify-center" />
           <div className="grid gap-4 md:grid-cols-3">
             <div className="skeleton h-40 rounded-[24px]" />
             <div className="skeleton h-40 rounded-[24px]" />

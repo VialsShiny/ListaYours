@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { voice } from "@/content/voice";
+import { Spinner } from "@/components/feedback/Spinner";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { GiftDetailStage } from "@/components/wishlist/detail/GiftDetailStage";
 import { useActionToast } from "@/hooks/use-action-toast";
@@ -75,7 +76,7 @@ export function GiftDetailView({ slug, giftId }: GiftDetailViewProps) {
   if (loading) {
     return (
       <section className="gift-detail" aria-busy="true">
-        <p className="eyebrow container">{voice.detail.loading}</p>
+        <Spinner centered label={voice.detail.loading} />
       </section>
     );
   }

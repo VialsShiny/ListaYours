@@ -4,7 +4,7 @@ import { detail } from "@/content/voice-detail";
 
 /**
  * Every personal line of the site, in the owner's voice (French, « tu », short, a little dry).
- * Names the owner may want to fill in are placeholders: [PRÉNOM].
+ * Legal contact details are placeholders the owner fills in `voice-legal.ts`.
  */
 export const voice = {
   brand: "ListaYours",
@@ -17,6 +17,10 @@ export const voice = {
     login: "Entrer",
     register: "Je suis invité(e)",
     signOut: "Sortir",
+    signOutTitle: "Tu pars ?",
+    signOutText: "Je ferme ta session. Reviens quand tu veux.",
+    signOutConfirm: "Se déconnecter",
+    signOutCancel: "Annuler",
     account: "Mon compte",
     accountMenu: "Menu du compte",
     menu: "Menu",
@@ -64,7 +68,7 @@ export const voice = {
     here: "Par ici",
     home: "Accueil",
     you: "Toi",
-    signature: "Fait main par [PRÉNOM].",
+    signature: "Fait main, avec soin.",
   },
   auth: {
     login: {

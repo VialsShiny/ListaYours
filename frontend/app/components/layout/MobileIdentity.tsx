@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
+import { LogOut } from "lucide-react";
 import { UserAvatar } from "@/components/layout/UserAvatar";
 import { voice } from "@/content/voice";
 import { roleLabel } from "@/lib/identity";
@@ -13,11 +13,11 @@ type MobileIdentityProps = {
 };
 
 /**
- * Top of the phone menu: who is signed in, then the account link and the sign-out action.
+ * Bottom of the phone menu: who is signed in, then the account link and the sign-out action.
  */
 export function MobileIdentity({ user, avatarUrl, onNavigate, onSignOut }: MobileIdentityProps) {
   return (
-    <div className="flex flex-col pt-5">
+    <div className="hairline flex flex-col pt-5">
       <div className="identity-card">
         <UserAvatar name={user.display_name} src={avatarUrl} size="md" />
         <span className="identity-text">
@@ -37,10 +37,10 @@ export function MobileIdentity({ user, avatarUrl, onNavigate, onSignOut }: Mobil
         <li className="hairline">
           <button type="button" className="identity-entry" onClick={onSignOut}>
             {voice.nav.signOut}
+            <LogOut className="size-4 text-soft" aria-hidden="true" />
           </button>
         </li>
       </ul>
-      <ThemeSwitch className="hairline pt-4 pb-2" />
     </div>
   );
 }
