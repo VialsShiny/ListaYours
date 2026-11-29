@@ -1,5 +1,6 @@
 "use client";
 
+import { Spinner } from "@/components/feedback/Spinner";
 import { Notice } from "@/components/feedback/Notice";
 import { voice } from "@/content/voice";
 import { PageHero } from "@/components/layout/PageHero";
@@ -15,9 +16,7 @@ export function DashboardView() {
     <>
       <PageHero eyebrow={voice.dashboard.eyebrow} title={voice.dashboard.title} />
       <section className="container flex-1 pt-10">
-        {status === "loading" ? (
-          <p className="text-secondary text-soft">{voice.reservations.checking}</p>
-        ) : null}
+        {status === "loading" ? <Spinner centered label={voice.reservations.checking} /> : null}
         {status === "anonymous" ? (
           <p className="text-secondary text-soft">{voice.reservations.redirect}</p>
         ) : null}
