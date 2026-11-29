@@ -121,12 +121,7 @@
 
     .action-bar-counter {
       justify-content: flex-start;
-      gap: var(--space-2);
-    }
-
-    .action-bar-counter .navigator-counter {
-      min-width: 70px;
-      font-size: var(--text-secondary);
+      gap: var(--space-1);
     }
 
     .action-bar-product {
@@ -135,7 +130,7 @@
     }
 
     .action-bar-action {
-      min-width: 11rem;
+      min-width: 9rem;
     }
 
     body:has(.action-bar),
