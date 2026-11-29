@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SwipeRow } from "@/components/dashboard/SwipeRow";
 import type { Category } from "@/lib/types";
-import { cn } from "@/lib/utils";
 import { formatIndex } from "@/lib/wishlist-navigation";
 
 type CategoryRowProps = {
@@ -67,9 +66,6 @@ export function CategoryRow({
       menu={!editing}
       className="list-row list-row-compact"
     >
-      <span className={cn("index-tag w-7 shrink-0 text-[14px]", editing && "max-md:hidden")}>
-        {formatIndex(index)}
-      </span>
       {editing ? (
         <form onSubmit={submitRename} className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <label htmlFor={inputId} className="sr-only">
@@ -103,14 +99,13 @@ export function CategoryRow({
           </Button>
         </form>
       ) : (
-        <>
-          <p className="display-card min-w-0 flex-1 truncate text-[16px] md:text-lead">
-            {category.name}
-          </p>
-          <span className="text-small shrink-0 text-soft md:text-[14px]">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <p className="display-card truncate text-[16px] md:text-lead">{category.name}</p>
+          <p className="text-small text-soft">
+            <span className="index-tag text-[13px]">{formatIndex(index)}</span> ·{" "}
             {voice.dashboard.categories.count(count)}
-          </span>
-        </>
+          </p>
+        </div>
       )}
     </SwipeRow>
   );

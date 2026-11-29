@@ -13,7 +13,7 @@ type RowMenuProps = { label: string; actions: RowAction[] };
 export function RowMenu({ label, actions }: RowMenuProps) {
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger className="btn btn-icon shrink-0" aria-label={label}>
+      <Menu.Trigger className="btn btn-icon -ml-1 shrink-0" aria-label={label}>
         <Ellipsis aria-hidden="true" />
       </Menu.Trigger>
       <Menu.Portal>

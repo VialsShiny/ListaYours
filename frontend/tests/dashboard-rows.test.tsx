@@ -35,9 +35,9 @@ describe("compact dashboard rows", () => {
       />,
     );
     expect(html).toContain('aria-label="Réordonner Maison et cuisine"');
-    expect(html).toContain('class="index-tag w-7 shrink-0 text-[14px]">#01<');
+    expect(html).toContain('class="index-tag text-[13px]">#01<');
     expect(html).toContain('truncate text-[16px] md:text-lead">Maison et cuisine<');
-    expect(html).toContain(">3 cadeaux<");
+    expect(html).toMatch(/#01<\/span> · 3 cadeaux</);
     expect(html).toContain('aria-label="Actions pour Maison et cuisine"');
     expect(html).not.toContain(">Renommer<");
     expect(html).not.toContain("hold");

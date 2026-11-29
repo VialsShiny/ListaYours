@@ -14,6 +14,7 @@ async function openDashboard(page: Page, width: number, scheme: "light" | "dark"
 }
 
 async function swipeLeft(page: Page, surface: Locator) {
+  await surface.scrollIntoViewIfNeeded();
   const box = await surface.boundingBox();
   if (!box) throw new Error("surface not visible");
   const y = box.y + box.height / 2;
@@ -32,10 +33,11 @@ for (const width of [300, 375]) {
     for (const row of await rows.all()) {
       expect((await row.boundingBox())?.height).toBeLessThanOrEqual(60);
     }
-    const name = rows.first().locator("p");
+    const name = rows.first().locator("p").first();
     await expect(name).toHaveText(FIRST);
     await expect(name).toHaveCSS("text-overflow", "ellipsis");
     expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    await expect(rows.first().locator("p").nth(1)).toHaveText("#01 · 3 cadeaux");
     await page.screenshot({ path: `e2e/screenshots/tableau-lignes-${width}.png`, fullPage: true });
     const failures = await page.evaluate(auditLayout, {
       minBody: 16,
