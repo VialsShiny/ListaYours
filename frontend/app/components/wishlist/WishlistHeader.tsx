@@ -1,3 +1,5 @@
+"use client";
+
 import { PageHero } from "@/components/layout/PageHero";
 import { voice } from "@/content/voice";
 import { ViewSwitch } from "@/components/wishlist/ViewSwitch";

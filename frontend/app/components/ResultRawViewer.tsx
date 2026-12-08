@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/drawer";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { voice } from "@/content/voice";
 
 type ResultRawViewerProps = {
   json: unknown;
@@ -24,17 +25,18 @@ type ResultRawViewerProps = {
  * A debugging aid only: production builds render nothing.
  */
 export default function ResultRawViewer({ json, className }: ResultRawViewerProps) {
+  const t = voice.dashboard.gifts.preview;
   if (process.env.NODE_ENV === "production") return null;
   return (
     <Drawer>
       <DrawerTrigger className={cn(buttonVariants({ variant: "ghost" }), "self-start", className)}>
-        Voir le résultat brut →
+        {t.raw}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <p className="eyebrow">Scraper</p>
-          <DrawerTitle>Résultat brut</DrawerTitle>
-          <DrawerDescription>Données renvoyées par l&apos;API, telles quelles.</DrawerDescription>
+          <DrawerTitle>{t.rawTitle}</DrawerTitle>
+          <DrawerDescription>{t.rawText}</DrawerDescription>
         </DrawerHeader>
         <DrawerBody className="bg-tile">
           {json ? (
@@ -42,11 +44,11 @@ export default function ResultRawViewer({ json, className }: ResultRawViewerProp
               {JSON.stringify(json, null, 2)}
             </pre>
           ) : (
-            <p className="text-secondary text-soft">Aucune donnée disponible.</p>
+            <p className="text-secondary text-soft">{t.rawEmpty}</p>
           )}
         </DrawerBody>
         <DrawerFooter>
-          <DrawerClose className={buttonVariants({ variant: "primary" })}>Fermer</DrawerClose>
+          <DrawerClose className={buttonVariants({ variant: "primary" })}>{t.close}</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

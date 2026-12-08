@@ -22,13 +22,14 @@ export function GiftFormFields({
   imageCandidates = [],
   onChange,
 }: GiftFormFieldsProps) {
+  const f = voice.dashboard.gifts.fields;
   function set<K extends keyof GiftFormValues>(key: K, value: GiftFormValues[K]) {
     onChange({ ...values, [key]: value });
   }
 
   return (
     <>
-      <Field id="gift-name" label="Nom" required>
+      <Field id="gift-name" label={f.name} required>
         {(describedBy) => (
           <Input
             id="gift-name"
@@ -40,7 +41,11 @@ export function GiftFormFields({
           />
         )}
       </Field>
-      <Field id="gift-description" label="Description" hint={voice.dashboard.gifts.descriptionHint}>
+      <Field
+        id="gift-description"
+        label={f.description}
+        hint={voice.dashboard.gifts.descriptionHint}
+      >
         {(describedBy) => (
           <Textarea
             id="gift-description"
@@ -50,7 +55,7 @@ export function GiftFormFields({
           />
         )}
       </Field>
-      <Field id="gift-image" label="URL de l'image">
+      <Field id="gift-image" label={f.image}>
         {(describedBy) => (
           <Input
             id="gift-image"
@@ -70,31 +75,31 @@ export function GiftFormFields({
       />
       <ImageBackgroundTool imageUrl={values.image_url} />
       <div className="grid gap-5 sm:grid-cols-3">
-        <Field id="gift-price" label="Prix">
+        <Field id="gift-price" label={f.price}>
           {(describedBy) => (
             <Input
               id="gift-price"
               inputMode="decimal"
-              placeholder="49,90"
+              placeholder={f.pricePlaceholder}
               value={values.price}
               onChange={(event) => set("price", event.target.value)}
               aria-describedby={describedBy}
             />
           )}
         </Field>
-        <Field id="gift-old-price" label="Ancien prix">
+        <Field id="gift-old-price" label={f.oldPrice}>
           {(describedBy) => (
             <Input
               id="gift-old-price"
               inputMode="decimal"
-              placeholder="59,90"
+              placeholder={f.oldPricePlaceholder}
               value={values.old_price}
               onChange={(event) => set("old_price", event.target.value)}
               aria-describedby={describedBy}
             />
           )}
         </Field>
-        <Field id="gift-currency" label="Devise" hint="Trois lettres, ex. EUR">
+        <Field id="gift-currency" label={f.currency} hint={f.currencyHint}>
           {(describedBy) => (
             <Input
               id="gift-currency"
@@ -116,7 +121,7 @@ export function GiftFormFields({
         checked={values.is_price_approximate}
         onChange={(checked) => set("is_price_approximate", checked)}
       />
-      <Field id="gift-url" label="URL d'achat">
+      <Field id="gift-url" label={f.url}>
         {(describedBy) => (
           <Input
             id="gift-url"
@@ -129,7 +134,7 @@ export function GiftFormFields({
           />
         )}
       </Field>
-      <Field id="gift-category" label="Catégorie">
+      <Field id="gift-category" label={f.category}>
         {(describedBy) => (
           <Select
             id="gift-category"
@@ -137,7 +142,7 @@ export function GiftFormFields({
             onChange={(event) => set("category_id", event.target.value)}
             aria-describedby={describedBy}
           >
-            <option value="">Aucune</option>
+            <option value="">{f.noCategory}</option>
             {categories.map((category) => (
               <option key={category.id} value={String(category.id)}>
                 {category.name}

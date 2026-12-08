@@ -1,3 +1,5 @@
+"use client";
+
 import { eurAmount, formatPrice, hasDiscount } from "@/lib/format";
 import { voice } from "@/content/voice";
 import { cn } from "@/lib/utils";

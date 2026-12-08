@@ -13,4 +13,4 @@ export const detail = {
   product: "Voir le produit",
   productShort: "Voir",
   noDescription: "Rien à ajouter, il parle de lui-même.",
-} as const;
+};

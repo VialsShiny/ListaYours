@@ -22,8 +22,6 @@ import { readCsvFile } from "@/lib/csv-file";
 import { notifySuccess } from "@/lib/toast";
 import type { GiftImportResult } from "@/lib/types";
 
-const TEMPLATE_HREF = "/modele-import.csv";
-
 type Step =
   | { kind: "pick"; error: string | null }
   | { kind: "busy"; label: string }
@@ -117,7 +115,7 @@ export function GiftImportDialog({ open, store, onClose }: GiftImportDialogProps
           />
           {step.kind === "pick" ? (
             <>
-              <a href={TEMPLATE_HREF} download className="btn btn-text btn-text-accent self-start">
+              <a href={t.templateHref} download className="btn btn-text btn-text-accent self-start">
                 {t.template}
               </a>
               <StatusMessage message={step.error} tone="error" />

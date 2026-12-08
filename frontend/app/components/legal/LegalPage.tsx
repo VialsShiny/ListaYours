@@ -1,17 +1,16 @@
+"use client";
+
 import { PageHero } from "@/components/layout/PageHero";
 import { Notice } from "@/components/feedback/Notice";
 import { legal } from "@/content/voice-legal";
 
-type LegalPageProps = {
-  eyebrow: string;
-  title: string;
-  sections: Array<{ title: string; paragraphs: string[] }>;
-};
+type LegalPageProps = { kind: "mentions" | "privacy" };
 
 /**
  * Static legal page: hero, review notice, then titled sections of plain paragraphs.
  */
-export function LegalPage({ eyebrow, title, sections }: LegalPageProps) {
+export function LegalPage({ kind }: LegalPageProps) {
+  const { eyebrow, title, sections } = legal[kind];
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} />

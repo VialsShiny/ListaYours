@@ -40,7 +40,7 @@ frontend/
   app/lib/         appels API (api.ts), stockage local, helpers purs (safe-next, safe-url, prix)
   app/hooks/       état client (auth, données propriétaire, réservations, thème)
   app/components/  par domaine : auth, dashboard, wishlist, reservations, account, layout, ui
-  app/content/     textes (voice-*.ts) : aucune chaîne utilisateur en dur dans les composants
+  app/content/     textes (voice*.fr.ts, voice*.en.ts) : aucune chaîne utilisateur en dur dans les composants
   e2e/             audit responsive Playwright (API simulée), hors CI
 ```
 
@@ -134,3 +134,22 @@ toute colonne `NOT NULL` ajoutée.
   Playwright en plus de la CI.
 - `npm audit --omit=dev` (frontend) et `pip-audit` (API) doivent rester sans vulnérabilité critique
   ou élevée ; les dépendances de développement s'évaluent au cas par cas.
+
+## 8. Traductions
+
+Le site parle français par défaut et anglais sur demande (décisions 91–93). La langue est une
+préférence du navigateur (`localStorage`, clé `listayours.locale`, défaut : langue du navigateur),
+appliquée sur `<html lang>` avant le premier rendu et changée par le sélecteur à côté du thème.
+
+- Les textes vivent dans `frontend/app/content/` : `voice.fr.ts` (et `voice-account.fr.ts`,
+  `voice-dashboard.fr.ts`, `voice-detail.fr.ts`, `voice-legal.fr.ts`) sont la référence ; chaque
+  fichier a un jumeau `*.en.ts` aux mêmes clés, vérifié par `satisfies typeof …Fr` : une clé
+  oubliée en anglais est une erreur de compilation.
+- Les composants importent `voice` (ou `legal`) comme avant : l'objet renvoie la langue courante
+  (`lib/locale.ts`, `localized`). Pas de hook à appeler ; `LocaleBoundary` remonte la page quand la
+  langue change. Pour la langue elle-même (sélecteur, `Intl`), `useLocale()` et `intlLocale()`.
+- Ajouter un texte : écrire la clé dans le fichier `*.fr.ts` du domaine, puis la même clé dans le
+  `*.en.ts` ; l'utiliser via `voice.…`. Jamais de chaîne en dur dans un composant :
+  `tests/no-french.test.ts` échoue sur toute lettre accentuée hors de `app/content`.
+- Tutoiement en français, deuxième personne amicale en anglais ; `tests/voice.test.ts` vérifie
+  l'absence de « vous », la longueur des lignes et la parité des clés.

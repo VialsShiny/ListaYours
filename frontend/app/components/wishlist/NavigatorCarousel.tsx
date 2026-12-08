@@ -10,6 +10,7 @@ import { safeHttpUrl } from "@/lib/safe-url";
 import type { PublicGift } from "@/lib/types";
 import type { FlatGift } from "@/lib/wishlist-navigation";
 import type { ViewerRole } from "@/components/wishlist/ReservationControl";
+import { voice } from "@/content/voice";
 
 type NavigatorCarouselProps = {
   items: FlatGift<PublicGift>[];
@@ -64,7 +65,7 @@ export function NavigatorCarousel({
       data-overflow-ok=""
       role="group"
       aria-roledescription="carrousel"
-      aria-label="Cadeaux"
+      aria-label={voice.list.gifts}
     >
       <ul className="navigator-track">
         {items.map((item, position) => {

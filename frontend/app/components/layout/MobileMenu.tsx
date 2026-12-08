@@ -5,6 +5,7 @@ import Link from "next/link";
 import { voice } from "@/content/voice";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
+import { LocaleSwitch } from "@/components/layout/LocaleSwitch";
 import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 import { MobileIdentity } from "@/components/layout/MobileIdentity";
 import { isActiveHref, type NavModel } from "@/lib/nav-links";
@@ -67,6 +68,7 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
             </ul>
           </nav>
           <ThemeSwitch className="hairline pt-4 pb-2" />
+          <LocaleSwitch className="pb-2" />
           {user ? (
             <MobileIdentity
               user={user}

@@ -1,13 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { voice } from "@/content/voice";
-import {
-  ApiError,
-  NETWORK_ERROR_MESSAGE,
-  apiFetch,
-  detailToMessage,
-  errorMessage,
-  parseError,
-} from "@/lib/api";
+import { ApiError, apiFetch, detailToMessage, errorMessage, parseError } from "@/lib/api";
 import { importGifts } from "@/lib/api-owner";
 import { safeNextPath } from "@/lib/safe-next";
 
@@ -51,7 +44,7 @@ describe("errorMessage", () => {
     expect(errorMessage(new ApiError(409, { detail: "Déjà réservé." }, "Déjà réservé."))).toBe(
       "Déjà réservé.",
     );
-    expect(errorMessage(new TypeError("fetch failed"))).toBe(NETWORK_ERROR_MESSAGE);
+    expect(errorMessage(new TypeError("fetch failed"))).toBe(voice.errors.network);
     expect(errorMessage("???", "Repli")).toBe("Repli");
   });
 });

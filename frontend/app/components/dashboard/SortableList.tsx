@@ -43,18 +43,18 @@ export function SortableList({ ids, labelOf, onReorder, renderRow, className }: 
   }, [key, ids]);
 
   const position = (id: Id) => order.indexOf(id) + 1;
+  const say = voice.dashboard.sort;
   const announcements: Announcements = {
-    onDragStart: ({ active }) =>
-      `${labelOf(active.id)} saisi, position ${position(active.id)} sur ${order.length}.`,
+    onDragStart: ({ active }) => say.grabbed(labelOf(active.id), position(active.id), order.length),
     onDragOver: ({ active, over }) =>
       over
-        ? `${labelOf(active.id)} déplacé en position ${position(over.id)} sur ${order.length}.`
-        : `${labelOf(active.id)} hors de la liste.`,
+        ? say.moved(labelOf(active.id), position(over.id), order.length)
+        : say.outside(labelOf(active.id)),
     onDragEnd: ({ active, over }) =>
       over
-        ? `${labelOf(active.id)} déposé en position ${position(over.id)} sur ${order.length}.`
-        : `${labelOf(active.id)} relâché.`,
-    onDragCancel: ({ active }) => `Déplacement de ${labelOf(active.id)} annulé.`,
+        ? say.dropped(labelOf(active.id), position(over.id), order.length)
+        : say.released(labelOf(active.id)),
+    onDragCancel: ({ active }) => say.cancelled(labelOf(active.id)),
   };
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),

@@ -5,5 +5,5 @@ import { legal } from "@/content/voice-legal";
 export const metadata: Metadata = { title: legal.mentions.title };
 
 export default function MentionsLegalesPage() {
-  return <LegalPage {...legal.mentions} />;
+  return <LegalPage kind="mentions" />;
 }

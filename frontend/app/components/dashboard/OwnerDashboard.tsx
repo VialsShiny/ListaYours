@@ -15,13 +15,12 @@ import { SettingsForm } from "@/components/dashboard/SettingsForm";
 import { useOwnerData } from "@/hooks/use-owner-data";
 import { notifyError } from "@/lib/toast";
 
-const SECTIONS = [
-  { id: "parametres", label: voice.dashboard.sections.settings },
-  { id: "categories", label: voice.dashboard.sections.categories },
-  { id: "cadeaux", label: voice.dashboard.sections.gifts },
-];
-
 export function OwnerDashboard() {
+  const SECTIONS = [
+    { id: "parametres", label: voice.dashboard.sections.settings },
+    { id: "categories", label: voice.dashboard.sections.categories },
+    { id: "cadeaux", label: voice.dashboard.sections.gifts },
+  ];
   const store = useOwnerData();
   const slug = store.data?.wishlist.slug;
 

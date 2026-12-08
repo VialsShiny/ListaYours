@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Segmented } from "@/components/ui/segmented";
+import { voice } from "@/content/voice";
 
 type SectionSwitchProps = {
   sections: Array<{ id: string; label: string }>;
@@ -37,7 +38,7 @@ export function SectionSwitch({ sections, ready }: SectionSwitchProps) {
 
   return (
     <Segmented
-      aria-label="Sections du tableau de bord"
+      aria-label={voice.dashboard.sectionsLabel}
       count={sections.length}
       activeIndex={active}
       className="section-switch"

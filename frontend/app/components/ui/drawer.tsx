@@ -4,6 +4,7 @@ import * as React from "react";
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { voice } from "@/content/voice";
 
 type DrawerRootProps = DrawerPrimitive.Root.Props & { placement?: "right" | "bottom" };
 
@@ -75,7 +76,7 @@ function DrawerHeader({ className, children, ...props }: React.ComponentProps<"d
       {...props}
     >
       <div className="flex min-w-0 flex-col gap-1">{children}</div>
-      <DrawerClose className="btn btn-icon shrink-0" aria-label="Fermer le panneau">
+      <DrawerClose className="btn btn-icon shrink-0" aria-label={voice.nav.closePanel}>
         <X aria-hidden="true" />
       </DrawerClose>
     </div>

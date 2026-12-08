@@ -1,3 +1,5 @@
+"use client";
+
 import { voice } from "@/content/voice";
 import { initialOf } from "@/lib/identity";
 import { cn } from "@/lib/utils";

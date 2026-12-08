@@ -1,3 +1,6 @@
+import { voice } from "@/content/voice";
+import { intlLocale } from "@/lib/locale";
+
 const CURRENCY_PATTERN = /^[A-Z]{3}$/;
 
 /**
@@ -22,7 +25,7 @@ export function normalizeCurrency(currency: string | null | undefined): string {
 }
 
 /**
- * Formats a price in French ("199,00 €", "~ 45,00 €" when approximate). Returns `null` for
+ * Formats a price in the current locale ("199,00 €", "~ 45,00 €" when approximate). Returns `null` for
  * missing or invalid prices.
  */
 export function formatPrice(
@@ -35,11 +38,11 @@ export function formatPrice(
   const code = normalizeCurrency(currency);
   let formatted: string;
   try {
-    formatted = new Intl.NumberFormat("fr-FR", { style: "currency", currency: code }).format(
+    formatted = new Intl.NumberFormat(intlLocale(), { style: "currency", currency: code }).format(
       amount,
     );
   } catch {
-    formatted = `${new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2 }).format(amount)} ${code}`;
+    formatted = `${new Intl.NumberFormat(intlLocale(), { minimumFractionDigits: 2 }).format(amount)} ${code}`;
   }
   return approximate ? `~ ${formatted}` : formatted;
 }
@@ -90,7 +93,7 @@ export function formatPriceLine(
   currency: string | null | undefined = "EUR",
 ): string {
   const formatted = formatPrice(value, currency);
-  return formatted ? `— ${formatted}` : "— Prix non renseigné";
+  return formatted ? `— ${formatted}` : voice.list.noPriceLine;
 }
 
 /**
@@ -102,11 +105,11 @@ export function formatCounter(count: number): string {
 }
 
 /**
- * Formats an ISO date in French ("8 novembre 2026").
+ * Formats an ISO date in the current locale ("8 novembre 2026").
  */
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(date);
+  return new Intl.DateTimeFormat(intlLocale(), { dateStyle: "long" }).format(date);
 }

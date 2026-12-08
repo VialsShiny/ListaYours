@@ -65,4 +65,4 @@ export const account = {
   },
   avatarAlt: (name: string) => `Photo de ${name}`,
   initialAlt: (name: string) => `Initiale de ${name}`,
-} as const;
+};

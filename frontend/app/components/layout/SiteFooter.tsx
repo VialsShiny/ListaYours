@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { voice } from "@/content/voice";
 import { legal } from "@/content/voice-legal";
 import { MicroLabel } from "@/components/layout/MicroLabel";
+import { LocaleSwitch } from "@/components/layout/LocaleSwitch";
 import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 
 export function SiteFooter() {
@@ -61,7 +64,10 @@ export function SiteFooter() {
             </Link>
           </p>
         </div>
-        <ThemeSwitch />
+        <div className="flex flex-wrap gap-6">
+          <ThemeSwitch />
+          <LocaleSwitch />
+        </div>
       </div>
     </footer>
   );
