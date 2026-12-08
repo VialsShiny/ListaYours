@@ -10,9 +10,8 @@ import { SampleCard } from "@/components/landing/SampleCard";
 import { useGhostParallax } from "@/hooks/use-ghost-parallax";
 import { usePublicWishlists } from "@/hooks/use-public-wishlist";
 
-const copy = voice.landing;
-
 export function Hero() {
+  const copy = voice.landing;
   const { data, loading, error } = usePublicWishlists();
   const first = data?.[0];
   const sectionRef = useRef<HTMLElement | null>(null);

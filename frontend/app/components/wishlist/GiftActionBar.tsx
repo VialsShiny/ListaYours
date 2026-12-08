@@ -17,12 +17,6 @@ type GiftActionBarProps = {
   action?: React.ReactNode;
 };
 
-const COPY_LABEL = {
-  idle: voice.detail.copy,
-  copied: voice.detail.copied,
-  error: voice.detail.copyFailed,
-};
-
 /**
  * Fixed bar shared by the Naviguer view and the gift page: copy the gift's link, the "01 / 23"
  * counter between previous/next, the shop link, then the main action (reservation, categories).
@@ -39,6 +33,11 @@ export function GiftActionBar({
   productUrl,
   action,
 }: GiftActionBarProps) {
+  const COPY_LABEL = {
+    idle: voice.detail.copy,
+    copied: voice.detail.copied,
+    error: voice.detail.copyFailed,
+  };
   const clipboard = useClipboard();
   const progress = total > 0 ? (index + 1) / total : 0;
   return (

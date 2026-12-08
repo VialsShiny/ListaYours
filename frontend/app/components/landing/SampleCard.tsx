@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { voice } from "@/content/voice";
 import { GiftPhoto } from "@/components/wishlist/GiftPhoto";
 import { GiftPrice } from "@/components/wishlist/GiftPrice";
 import { useAsync } from "@/hooks/use-async";
@@ -42,7 +43,7 @@ export function SampleCard({ slug, className }: SampleCardProps) {
             <GiftPrice price={gift.price} currency={gift.currency} className="shrink-0" />
           </div>
           <Link href={`/l/${slug}`} className="btn btn-primary btn-sm" tabIndex={-1}>
-            Réserver
+            {voice.list.reserve}
           </Link>
         </>
       ) : (

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { voice } from "@/content/voice";
 import { Segmented } from "@/components/ui/segmented";

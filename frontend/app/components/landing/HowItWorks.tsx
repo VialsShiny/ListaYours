@@ -7,9 +7,8 @@ import { DisplayTitle } from "@/components/layout/DisplayTitle";
 import { useReveal } from "@/hooks/use-reveal";
 import { cascadeStyle } from "@/lib/motion";
 
-const copy = voice.landing;
-
 export function HowItWorks() {
+  const copy = voice.landing;
   const listRef = useRef<HTMLOListElement | null>(null);
   useReveal(listRef);
 

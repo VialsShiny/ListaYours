@@ -163,12 +163,12 @@
     background: var(--accent);
   }
 
-  .theme-switch {
+  .choice-switch {
     width: fit-content;
     max-width: 100%;
   }
 
-  .theme-switch button {
+  .choice-switch button {
     padding: 0 var(--space-4);
   }
 

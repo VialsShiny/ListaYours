@@ -64,7 +64,7 @@ export function ScrapePrefill({ initialUrl, onPrefill }: ScrapePrefillProps) {
           id="scrape-url"
           type="url"
           inputMode="url"
-          placeholder="https://www.exemple.fr/produit"
+          placeholder={voice.dashboard.gifts.fields.urlPlaceholder}
           value={url}
           disabled={loading}
           onChange={(event) => setUrl(event.target.value)}

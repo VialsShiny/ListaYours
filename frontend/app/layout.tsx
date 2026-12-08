@@ -5,7 +5,9 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Toasts } from "@/components/layout/Toasts";
 import { siteMetadata } from "@/lib/site-metadata";
+import { LOCALE_BOOT_SCRIPT } from "@/lib/locale";
 import { THEME_BOOT_SCRIPT, THEME_COLORS } from "@/lib/theme";
+import { LocaleBoundary } from "@/components/layout/LocaleBoundary";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -47,12 +49,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + LOCALE_BOOT_SCRIPT }} />
       </head>
       <body>
         <AuthProvider>
-          <SiteShell>{children}</SiteShell>
-          <Toasts />
+          <LocaleBoundary>
+            <SiteShell>{children}</SiteShell>
+            <Toasts />
+          </LocaleBoundary>
         </AuthProvider>
       </body>
     </html>

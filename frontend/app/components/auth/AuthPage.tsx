@@ -1,3 +1,5 @@
+"use client";
+
 import { Suspense } from "react";
 import { voice } from "@/content/voice";
 import { AuthForm } from "@/components/auth/AuthForm";

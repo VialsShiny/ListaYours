@@ -1,0 +1,70 @@
+import type { account as accountFr } from "@/content/voice-account.fr";
+
+/**
+ * English twin of `voice-account.fr.ts`: same keys, friendly second person.
+ */
+export const accountEn = {
+  roles: { owner: "Owner", visitor: "Guest" },
+  eyebrow: "You",
+  title: "My account",
+  intro: "What I see of you, and what you can change.",
+  sections: {
+    profile: "Who you are",
+    photo: "Your photo",
+    password: "Password",
+    delete: "Leaving",
+  },
+  profile: {
+    name: "First name or nickname",
+    email: "E-mail address",
+    currentPassword: "Current password",
+    currentPasswordHint: "To change your address, confirm it is really you.",
+    save: "Save",
+    saved: "Noted.",
+    failed: "That did not work, try again.",
+  },
+  photo: {
+    pick: "Choose a photo",
+    drop: "or drop it here",
+    hint: "JPEG, PNG or WebP, 2 MB at most. Cropped to a square.",
+    preview: "Preview, before saving",
+    current: "Your current photo",
+    none: "No photo, just your initial.",
+    save: "Save the photo",
+    cancel: "Cancel",
+    remove: "Remove the photo",
+    saved: "Photo saved.",
+    removed: "Photo removed.",
+    failed: "The photo did not go through, try again.",
+    wrongType: "I need a JPEG, PNG or WebP image.",
+    tooHeavy: "Too heavy, 2 MB at most.",
+    unreadable: "I cannot read this image.",
+  },
+  password: {
+    current: "Current password",
+    next: "New password",
+    hint: "Eight characters, that is all.",
+    save: "Change the password",
+    saved: "Password changed.",
+    failed: "That did not work, try again.",
+  },
+  delete: {
+    intro: "If you delete your account, here is what happens.",
+    points: [
+      "Your account is deactivated right away.",
+      "Your reservations are released: the gifts become available again.",
+      "Your data is erased from the database after 30 days.",
+      "Sign in again within 30 days? The deletion is cancelled.",
+    ],
+    open: "Delete my account",
+    title: "Delete your account?",
+    description: "Confirm with your password. Your reservations go right away.",
+    password: "Current password",
+    confirm: "Delete my account",
+    cancel: "Keep my account",
+    done: "Account deleted. Change your mind? Sign in again within 30 days.",
+    failed: "That did not work, try again.",
+  },
+  avatarAlt: (name: string) => `Photo of ${name}`,
+  initialAlt: (name: string) => `Initial of ${name}`,
+} satisfies typeof accountFr;

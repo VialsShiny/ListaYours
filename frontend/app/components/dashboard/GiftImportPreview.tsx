@@ -1,3 +1,5 @@
+"use client";
+
 import { voice } from "@/content/voice";
 import type { GiftImportResult } from "@/lib/types";
 

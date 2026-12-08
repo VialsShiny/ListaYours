@@ -1,6 +1,5 @@
 import { voice } from "@/content/voice";
 
-export const NETWORK_ERROR_MESSAGE = voice.errors.network;
 export const UNAUTHORIZED_EVENT = "listayours:unauthorized";
 
 type ValidationIssue = { loc?: unknown; msg: string; type?: string };
@@ -51,7 +50,7 @@ export function detailToMessage(body: ApiErrorBody, fallback: string, status?: n
  */
 export function errorMessage(error: unknown, fallback: string = voice.errors.generic): string {
   if (error instanceof ApiError) return error.message || fallback;
-  if (error instanceof TypeError) return NETWORK_ERROR_MESSAGE;
+  if (error instanceof TypeError) return voice.errors.network;
   if (error instanceof DOMException && error.name === "AbortError") return fallback;
   if (error instanceof Error && error.message) return error.message;
   return fallback;

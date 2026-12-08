@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { voice } from "@/content/voice";
+import { voiceEn } from "@/content/voice.en";
+import { voiceFr } from "@/content/voice.fr";
 
 type Line = { path: string; text: string };
 
@@ -30,7 +31,8 @@ function countWords(text: string): number {
   return text.split(/\s+/).filter((token) => /[A-Za-z0-9À-ÿœ]/.test(token)).length;
 }
 
-const lines = collect(voice, "voice", []);
+const lines = collect(voiceFr, "voice", []);
+const linesEn = collect(voiceEn, "voice", []);
 
 const PITCH =
   /cr[ée]ez votre liste|rejoignez|gratuit|fonctionnalit|commencer maintenant|propuls[ée] par|font confiance|inscrivez-vous|cr[ée]er (ma|votre) liste/i;
@@ -46,19 +48,31 @@ describe("voice", () => {
   });
 
   it("contains no product pitch", () => {
-    const pitch = lines.filter((line) => PITCH.test(line.text));
+    const pitch = [...lines, ...linesEn].filter((line) => PITCH.test(line.text));
     expect(pitch.map((line) => line.path)).toEqual([]);
   });
 
   it("keeps every line short (12 words at most, assistive instructions aside)", () => {
-    const long = lines.filter(
-      (line) => !/\.(instructions|hold)$/.test(line.path) && countWords(line.text) > 12,
+    const long = [...lines, ...linesEn].filter(
+      (line) => !/\.(instructions|hold)$|\.sort\./.test(line.path) && countWords(line.text) > 12,
     );
     expect(long.map((line) => `${line.path}: ${line.text}`)).toEqual([]);
   });
 
+  it("has an English line for every French one, with no French left in it", () => {
+    expect(linesEn.map((line) => line.path)).toEqual(lines.map((line) => line.path));
+    const french = linesEn.filter(
+      (line) =>
+        line.path !== "voice.locale.fr" &&
+        /[àâéèêîôûç]|\b(le|la|les|une?|tu|je)\b/i.test(line.text),
+    );
+    expect(french.map((line) => `${line.path}: ${line.text}`)).toEqual([]);
+  });
+
   it("leaves no first-name placeholder in the copy", () => {
-    const placeholders = new Set(lines.flatMap((line) => line.text.match(/\[[A-ZÉ]+\]/g) ?? []));
+    const placeholders = new Set(
+      [...lines, ...linesEn].flatMap((line) => line.text.match(/\[[A-ZÉ]+\]/g) ?? []),
+    );
     expect(Array.from(placeholders)).toEqual([]);
   });
 });

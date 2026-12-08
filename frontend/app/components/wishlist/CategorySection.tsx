@@ -5,6 +5,7 @@ import type { ViewerRole } from "@/components/wishlist/ReservationControl";
 import { formatIndex } from "@/lib/wishlist-navigation";
 import type { GiftGroup } from "@/lib/wishlist-groups";
 import type { PublicGift } from "@/lib/types";
+import { voice } from "@/content/voice";
 
 type CategorySectionProps = {
   group: GiftGroup<PublicGift>;
@@ -41,12 +42,10 @@ export function CategorySection({
             {group.name}
           </h2>
         </div>
-        <p className="text-secondary text-soft">
-          {count} {count > 1 ? "cadeaux" : "cadeau"}
-        </p>
+        <p className="text-secondary text-soft">{voice.dashboard.categories.count(count)}</p>
       </div>
       <GiftGrid
-        label={`Cadeaux de la catégorie ${group.name}`}
+        label={voice.list.categoryGifts(group.name)}
         gifts={group.gifts}
         viewer={viewer}
         loginHref={loginHref}

@@ -1,3 +1,5 @@
+"use client";
+
 import { DisplayTitle } from "@/components/layout/DisplayTitle";
 import { voice } from "@/content/voice";
 import { Button } from "@/components/ui/button";

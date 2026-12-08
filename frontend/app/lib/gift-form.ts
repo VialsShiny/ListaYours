@@ -1,3 +1,4 @@
+import { voice } from "@/content/voice";
 import type { GiftPayload, OwnerGift } from "@/lib/types";
 import { normalizeCurrency } from "@/lib/format";
 
@@ -87,15 +88,15 @@ export function giftFormToPayload(values: GiftFormValues): GiftPayload {
  * Returns a French validation message for the gift form, or `null` when the values are valid.
  */
 export function validateGiftForm(values: GiftFormValues): string | null {
-  if (values.name.trim() === "") return "Le nom du cadeau est obligatoire.";
+  if (values.name.trim() === "") return voice.dashboard.gifts.validation.name;
   if (values.price.trim() !== "" && normalizePriceInput(values.price) === null) {
-    return "Le prix doit être un nombre, par exemple 49,90.";
+    return voice.dashboard.gifts.validation.price;
   }
   if (values.old_price.trim() !== "" && normalizePriceInput(values.old_price) === null) {
-    return "L'ancien prix doit être un nombre, par exemple 59,90.";
+    return voice.dashboard.gifts.validation.oldPrice;
   }
   if (values.currency.trim() !== "" && !/^[A-Za-z]{3}$/.test(values.currency.trim())) {
-    return "La devise doit comporter trois lettres, par exemple EUR.";
+    return voice.dashboard.gifts.validation.currency;
   }
   return null;
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { UserAvatar } from "@/components/layout/UserAvatar";

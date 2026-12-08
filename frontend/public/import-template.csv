@@ -1,0 +1,3 @@
+﻿name;description;price;old_price;currency;link;image;category;visible;approximate
+Wool beanie;One size, any colour;24.90;;EUR;https://example.com/beanie;https://example.com/beanie.jpg;Clothing;yes;no
+Dotted A5 notebook;;12.50;15.00;EUR;https://example.com/notebook;;Stationery;no;yes
