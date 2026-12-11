@@ -78,6 +78,17 @@ export const dashboard = {
     scrapeEmpty: "La page n'a rien donné.",
     scrapeTimeout: "La page met trop de temps, réessaie.",
     scrapeFailed: "L'analyse a raté.",
+    priceRefresh: {
+      action: "Actualiser le prix",
+      loading: "Je regarde le prix…",
+      updated: (price: string) => `Prix mis à jour : ${price}`,
+      filled: (price: string) => `Prix trouvé : ${price}. Enregistre pour le garder.`,
+      unchanged: (price: string) => `Prix inchangé : ${price}`,
+      noPrice: "La boutique n'affiche pas de prix.",
+      failed: "Je n'ai pas pu lire la page.",
+      saveFailed: "Le prix n'a pas été enregistré.",
+      retry: "Réessayer",
+    },
     fields: {
       name: "Nom",
       description: "Description",

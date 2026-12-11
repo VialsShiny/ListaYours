@@ -10,7 +10,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DashboardSectionTitle } from "@/components/dashboard/DashboardSectionTitle";
 import { GiftFormDrawer } from "@/components/dashboard/GiftFormDrawer";
 import { GiftImportDialog } from "@/components/dashboard/GiftImportDialog";
-import { GiftRow } from "@/components/dashboard/GiftRow";
+import { RefreshableGiftRow } from "@/components/dashboard/RefreshableGiftRow";
 import type { OwnerStore } from "@/hooks/use-owner-data";
 import { useUndoDelete } from "@/hooks/use-undo-delete";
 import { deleteGift, reorderGifts, updateGift } from "@/lib/api-owner";
@@ -115,7 +115,7 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
               const gift = byId.get(id);
               if (!gift) return null;
               return (
-                <GiftRow
+                <RefreshableGiftRow
                   key={gift.id}
                   gift={gift}
                   categoryName={names.get(String(gift.category_id)) ?? "Autres"}
@@ -123,6 +123,10 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
                   onEdit={() => openForm(gift)}
                   onToggleVisibility={() => toggleVisibility(gift)}
                   onConfirmDelete={() => setToConfirm(gift)}
+                  onSavePrice={async (patch) => {
+                    const failed = voice.dashboard.gifts.priceRefresh.saveFailed;
+                    return (await store.run(() => updateGift(gift.id, patch), failed)).ok;
+                  }}
                 />
               );
             }}

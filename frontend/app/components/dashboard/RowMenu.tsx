@@ -23,6 +23,8 @@ export function RowMenu({ label, actions }: RowMenuProps) {
               <Menu.Item
                 key={action.label}
                 className={cn("identity-item gap-2.5", action.destructive && "text-accent")}
+                disabled={action.busy}
+                aria-busy={action.busy || undefined}
                 onClick={action.onSelect}
               >
                 <action.icon className="size-4 shrink-0" aria-hidden="true" />

@@ -3,6 +3,7 @@
 import { Field } from "@/components/ui/field";
 import { ImageBackgroundTool } from "@/components/dashboard/ImageBackgroundTool";
 import { ImageChoice } from "@/components/dashboard/ImageChoice";
+import { PriceRefreshButton } from "@/components/dashboard/PriceRefreshButton";
 import { voice } from "@/content/voice";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Toggle } from "@/components/ui/toggle";
@@ -113,6 +114,11 @@ export function GiftFormFields({
           )}
         </Field>
       </div>
+      <PriceRefreshButton
+        purchaseUrl={values.purchase_url}
+        current={values}
+        onFill={(patch) => onChange({ ...values, ...patch, old_price: patch.old_price ?? "" })}
+      />
       <Toggle
         id="gift-approximate"
         size="sm"

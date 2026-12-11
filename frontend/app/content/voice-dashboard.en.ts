@@ -81,6 +81,17 @@ export const dashboardEn = {
     scrapeEmpty: "The page gave nothing.",
     scrapeTimeout: "The page is taking too long, try again.",
     scrapeFailed: "The analysis failed.",
+    priceRefresh: {
+      action: "Refresh the price",
+      loading: "Checking the price…",
+      updated: (price: string) => `Price updated: ${price}`,
+      filled: (price: string) => `Price found: ${price}. Save to keep it.`,
+      unchanged: (price: string) => `Price unchanged: ${price}`,
+      noPrice: "The shop shows no price.",
+      failed: "Could not read the page.",
+      saveFailed: "The price was not saved.",
+      retry: "Try again",
+    },
     fields: {
       name: "Name",
       description: "Description",

@@ -88,6 +88,14 @@ const OWNER_WISHLIST = {
 };
 
 /**
+ * The owner dashboard payload (`GET /api/owner/wishlist`), for specs that tweak it.
+ */
+export function ownerData() {
+  const gifts = GIFTS.map(({ is_reserved: _r, reserved_by_me: _m, ...gift }) => gift);
+  return { wishlist: OWNER_WISHLIST, categories: CATEGORIES, gifts };
+}
+
+/**
  * Answers every `/api/**` call with fixture data so the pages render without the API.
  */
 export async function mockApi(page: Page, role: Role, identity: Identity = {}): Promise<void> {
@@ -120,10 +128,7 @@ export async function mockApi(page: Page, role: Role, identity: Identity = {}): 
       return route.fulfill({ status: 200, contentType: "image/svg+xml", body: AVATAR_SVG });
     }
     if (path === "/api/me/reservations") return json(role === "visitor" ? RESERVATIONS : []);
-    if (path === "/api/owner/wishlist") {
-      const gifts = GIFTS.map(({ is_reserved: _r, reserved_by_me: _m, ...gift }) => gift);
-      return json({ wishlist: OWNER_WISHLIST, categories: CATEGORIES, gifts });
-    }
+    if (path === "/api/owner/wishlist") return json(ownerData());
     return json({ detail: "Mock sans réponse pour cette route" }, 404);
   });
 }

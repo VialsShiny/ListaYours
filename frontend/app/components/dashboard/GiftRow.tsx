@@ -1,7 +1,8 @@
 "use client";
 
-import { Gift, Pencil, Trash2 } from "lucide-react";
+import { Gift, Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { voice } from "@/content/voice";
+import { Spinner } from "@/components/feedback/Spinner";
 import { Toggle } from "@/components/ui/toggle";
 import { SwipeRow } from "@/components/dashboard/SwipeRow";
 import { formatGiftPrice } from "@/lib/format";
@@ -15,6 +16,8 @@ type GiftRowProps = {
   onEdit: () => void;
   onToggleVisibility: () => void;
   onConfirmDelete: () => void;
+  refreshing?: boolean;
+  onRefreshPrice?: () => void;
 };
 
 export function GiftRow({
@@ -24,9 +27,22 @@ export function GiftRow({
   onEdit,
   onToggleVisibility,
   onConfirmDelete,
+  refreshing = false,
+  onRefreshPrice,
 }: GiftRowProps) {
   const price = formatGiftPrice(gift) ?? voice.list.noPrice;
   const imageUrl = safeHttpUrl(gift.image_url);
+  const refresh =
+    onRefreshPrice && safeHttpUrl(gift.purchase_url)
+      ? [
+          {
+            label: voice.dashboard.gifts.priceRefresh.action,
+            icon: RefreshCw,
+            onSelect: onRefreshPrice,
+            busy: refreshing,
+          },
+        ]
+      : [];
   return (
     <SwipeRow
       id={gift.id}
@@ -34,6 +50,7 @@ export function GiftRow({
       menuLabel={voice.dashboard.rows.menu(gift.name)}
       actions={[
         { label: voice.dashboard.gifts.modify, icon: Pencil, onSelect: onEdit },
+        ...refresh,
         {
           label: voice.dashboard.gifts.remove,
           icon: Trash2,
@@ -54,8 +71,13 @@ export function GiftRow({
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="display-card truncate text-[16px] md:text-lead">{gift.name}</p>
-        <p className="text-small truncate text-soft">
-          {price} · {categoryName}
+        <p className="text-small flex min-w-0 items-center gap-1.5 text-soft">
+          {refreshing ? (
+            <Spinner size="sm" label={voice.dashboard.gifts.priceRefresh.loading} />
+          ) : null}
+          <span className="truncate">
+            {price} · {categoryName}
+          </span>
         </p>
       </div>
       <Toggle
