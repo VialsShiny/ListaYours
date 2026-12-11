@@ -20,16 +20,14 @@ for (const dark of [false, true]) {
       .getByLabel(/choisis un fichier/)
       .setInputFiles({ name: "cadeau.svg", mimeType: "image/svg+xml", buffer: SVG });
     await expect(page.getByLabel(/Tolérance/)).toBeVisible();
-    await expect(page.getByRole("link", { name: "Télécharger le PNG" })).toHaveAttribute(
-      "href",
-      /^blob:/,
-    );
     const canvas = page.getByLabel(/Aperçu sur damier/);
     await expect(canvas).toBeVisible();
     const corner = await canvas.evaluate(
       (el: HTMLCanvasElement) => el.getContext("2d")!.getImageData(0, 0, 1, 1).data[3],
     );
     expect(corner).toBe(0);
+    await expect(page.locator("a[download], [download]")).toHaveCount(0);
+    await expect(page.getByText("Aperçu seulement")).toBeVisible();
     await page.getByLabel(/Tolérance/).fill("60");
     await page.screenshot({
       path: `e2e/screenshots/fond-blanc-300${dark ? "-sombre" : ""}.png`,
@@ -39,8 +37,8 @@ for (const dark of [false, true]) {
       minSecondary: 12,
       minTarget: 44,
     });
-    expect(
-      overflow.filter((f) => /PNG|Fermer|range|file|canvas|checkerboard/.test(f.target)),
-    ).toEqual([]);
+    expect(overflow.filter((f) => /Fermer|range|file|canvas|checkerboard/.test(f.target))).toEqual(
+      [],
+    );
   });
 }

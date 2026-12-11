@@ -160,8 +160,7 @@ export const dashboard = {
       open: "Retirer le fond blanc",
       close: "Fermer l'outil",
       intro: "Tout se passe dans ton navigateur : rien n'est envoyé.",
-      keepsUrl: "Le cadeau garde son URL : héberge le PNG où tu veux.",
-      pasteUrl: "Colle ensuite l'adresse du PNG dans le champ URL de l'image.",
+      previewOnly: "Aperçu seulement : l'image du cadeau ne change pas.",
       tolerance: "Tolérance",
       file: "Ou choisis un fichier de ton ordinateur",
       loading: "Chargement de l'image…",
@@ -170,8 +169,6 @@ export const dashboard = {
       blockedHint: "Télécharge l'image, puis choisis ce fichier ci-dessous.",
       unreadable: "Cette image n'a pas pu être lue.",
       preview: "Aperçu sur damier : les zones transparentes laissent voir le damier.",
-      download: "Télécharger le PNG",
-      fileName: "image-sans-fond.png",
     },
   },
   rows: {

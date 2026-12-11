@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Spinner } from "@/components/feedback/Spinner";
 import { Button } from "@/components/ui/button";
 import { voice } from "@/content/voice";
 import { safeHttpUrl } from "@/lib/safe-url";
@@ -35,14 +36,14 @@ function readFile(file: File): Promise<string> {
 
 /**
  * Removes the white background of the gift image entirely in the browser: the picture is drawn on a
- * canvas, filtered by `removeWhiteBackground` and offered as a PNG download. Nothing is uploaded.
+ * canvas, filtered by `removeWhiteBackground` and shown in place on a checkerboard. Nothing is
+ * uploaded or saved: `image_url` is a URL and the API has no gift-image upload.
  */
 export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
   const labels = voice.dashboard.gifts.background;
   const [open, setOpen] = useState(false);
   const [tolerance, setTolerance] = useState(DEFAULT_TOLERANCE);
   const [status, setStatus] = useState<Status>("idle");
-  const [download, setDownload] = useState<string | null>(null);
   const [localSource, setLocalSource] = useState<string | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const original = useRef<ImageData | null>(null);
@@ -87,14 +88,6 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
     element
       .getContext("2d")
       ?.putImageData(removeWhiteBackground(original.current, tolerance), 0, 0);
-    let url: string | null = null;
-    element.toBlob((blob) => {
-      if (blob) setDownload((url = URL.createObjectURL(blob)));
-    }, "image/png");
-    return () => {
-      if (url) URL.revokeObjectURL(url);
-      setDownload(null);
-    };
   }, [status, tolerance]);
 
   if (!open) {
@@ -117,9 +110,12 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
             : null;
 
   return (
-    <section className="flex min-w-0 flex-col gap-3 rounded-[12px] border border-line p-4">
+    <section
+      aria-busy={status === "loading" || undefined}
+      className="flex min-w-0 flex-col gap-3 rounded-[12px] border border-line p-4"
+    >
       <p className="field-help">
-        {labels.intro} {labels.keepsUrl} {labels.pasteUrl}
+        {labels.intro} {labels.previewOnly}
       </p>
       <label htmlFor="gift-image-tolerance" className="field-label">
         {labels.tolerance} : {tolerance}
@@ -147,7 +143,8 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
         }}
       />
       {message ? (
-        <p role="status" className="field-help">
+        <p role="status" className="field-help flex items-center gap-2">
+          {status === "loading" ? <Spinner size="sm" /> : null}
           {message}
         </p>
       ) : null}
@@ -156,16 +153,9 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
       >
         <canvas ref={canvas} aria-label={labels.preview} className="max-h-64 max-w-full" />
       </div>
-      <div className="flex flex-wrap gap-2">
-        {download ? (
-          <a className="btn btn-primary btn-sm" href={download} download={labels.fileName}>
-            {labels.download}
-          </a>
-        ) : null}
-        <Button variant="text" size="sm" onClick={() => setOpen(false)}>
-          {labels.close}
-        </Button>
-      </div>
+      <Button variant="text" size="sm" className="self-start" onClick={() => setOpen(false)}>
+        {labels.close}
+      </Button>
     </section>
   );
 }

@@ -163,8 +163,7 @@ export const dashboardEn = {
       open: "Remove the white background",
       close: "Close the tool",
       intro: "Everything happens in your browser: nothing is sent.",
-      keepsUrl: "The gift keeps its URL: host the PNG wherever you like.",
-      pasteUrl: "Then paste the PNG's address in the image URL field.",
+      previewOnly: "Preview only: the gift image stays as it is.",
       tolerance: "Tolerance",
       file: "Or choose a file from your computer",
       loading: "Loading the image…",
@@ -173,8 +172,6 @@ export const dashboardEn = {
       blockedHint: "Download the image, then choose that file below.",
       unreadable: "This image could not be read.",
       preview: "Preview on a checkerboard: transparent areas show the pattern.",
-      download: "Download the PNG",
-      fileName: "image-no-background.png",
     },
   },
   rows: {
