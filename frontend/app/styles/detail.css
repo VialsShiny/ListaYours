@@ -121,7 +121,7 @@
   .gift-detail-photo {
     position: relative;
     z-index: 1;
-    width: min(100%, 400px, 26dvh);
+    width: min(100%, 400px, calc(26dvh - 0.75 * var(--tab-bar-h)));
     aspect-ratio: 1;
     display: grid;
     place-items: center;
