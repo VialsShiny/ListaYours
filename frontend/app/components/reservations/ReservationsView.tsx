@@ -50,7 +50,7 @@ export function ReservationsView() {
         title={voice.reservations.title}
         aside={total ? <ReservationsTotal amount={total.amount} currency={total.currency} /> : null}
       />
-      <section className="container flex flex-1 flex-col gap-4 pt-10 md:pt-14">
+      <section className="container flex flex-1 flex-col gap-4 pt-8 md:pt-14">
         {status === "loading" ? <Spinner centered label={voice.reservations.checking} /> : null}
         {status === "anonymous" ? (
           <p className="text-secondary text-soft">{voice.reservations.redirect}</p>

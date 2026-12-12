@@ -140,7 +140,7 @@ export function GiftManager({ store, categories, gifts }: GiftManagerProps) {
           ) : null}
         </div>
       )}
-      <div className="sticky-bar -mx-[16px] flex gap-3 md:hidden">
+      <div className="sticky-bar -mx-(--space-4) flex gap-3 md:hidden">
         <Button variant="primary" block onClick={() => openForm(null)}>
           {voice.dashboard.gifts.add}
         </Button>

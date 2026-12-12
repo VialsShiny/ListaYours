@@ -23,7 +23,7 @@ export function AccountView() {
       {ready ? (
         <AccountPage user={user} onLeave={() => setLeaving(true)} />
       ) : (
-        <section className="container flex-1 pt-10">
+        <section className="container flex-1 pt-8 md:pt-10">
           <p className="text-secondary text-soft">
             {status === "anonymous" ? voice.reservations.redirect : voice.reservations.checking}
           </p>

@@ -42,7 +42,7 @@ export function AccountPage({ user, onLeave }: AccountPageProps) {
   ];
 
   return (
-    <div className="container flex flex-col gap-10 pt-10 md:gap-16 md:pt-14">
+    <div className="container flex flex-col gap-8 pt-8 md:gap-16 md:pt-14">
       {sections.map((section) => (
         <section
           key={section.id}

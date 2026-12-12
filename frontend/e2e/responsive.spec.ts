@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { mockApi, settle, signInAs, type Identity, type Role } from "./fixtures";
 import { auditLayout, type Failure } from "./layout-audit";
 
-const WIDTHS = [320, 360, 390, 430, 640, 768, 1024, 1280, 1440];
+const WIDTHS = [320, 360, 375, 390, 430, 640, 768, 1024, 1280, 1440];
 const SHOTS = new Set([320, 390, 1280]);
 const OPTIONS = { minBody: 16, minSecondary: 12, minTarget: 44 };
 
@@ -19,6 +19,7 @@ const SCREENS: Screen[] = [
   { name: "liste-naviguer", path: "/l/noel?vue=naviguer", role: "visitor" },
   { name: "liste-grille", path: "/l/noel?vue=grille", role: "visitor" },
   { name: "liste-proprietaire", path: "/l/noel?vue=naviguer", role: "owner" },
+  { name: "cadeau", path: "/l/noel/c/4?vue=grille", role: "visitor" },
   { name: "mentions-legales", path: "/mentions-legales", role: "anonymous" },
   { name: "confidentialite", path: "/politique-de-confidentialite", role: "anonymous" },
   { name: "introuvable", path: "/page-inexistante", role: "anonymous" },
@@ -146,7 +147,7 @@ for (const screen of SCREENS) {
 }
 
 for (const overlay of OVERLAYS) {
-  for (const width of [320, 390, 768, 1280]) {
+  for (const width of [320, 375, 390, 768, 1280]) {
     if (overlay.maxWidth && width > overlay.maxWidth) continue;
     if (overlay.minWidth && width < overlay.minWidth) continue;
     test(`${overlay.name} at ${width}px`, async ({ page }) => {
@@ -164,7 +165,7 @@ for (const overlay of OVERLAYS) {
 }
 
 for (const screen of SCREENS) {
-  for (const width of [320, 390, 1280]) {
+  for (const width of [320, 375, 390, 1280]) {
     test(`${screen.name} at ${width}px in dark`, async ({ page }) => {
       await openScreen(page, screen, width, undefined, true);
       await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
@@ -179,7 +180,7 @@ for (const screen of SCREENS) {
 }
 
 for (const overlay of OVERLAYS) {
-  for (const width of [320, 390, 1280]) {
+  for (const width of [320, 375, 390, 1280]) {
     if (overlay.maxWidth && width > overlay.maxWidth) continue;
     if (overlay.minWidth && width < overlay.minWidth) continue;
     test(`${overlay.name} at ${width}px in dark`, async ({ page }) => {

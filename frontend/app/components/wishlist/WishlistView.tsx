@@ -108,7 +108,7 @@ export function WishlistView({ slug }: { slug: string }) {
       ) : view === "naviguer" ? (
         <GiftNavigator groups={groups} {...giftProps} />
       ) : (
-        <div className="container flex flex-col gap-4 pt-10 md:pt-12">
+        <div className="container flex flex-col gap-4 pt-8 md:pt-12">
           <CategoryBar groups={groups} />
           {groups.map((group, index) => (
             <CategorySection key={group.key} group={group} index={index} {...giftProps} />

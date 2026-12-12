@@ -4,7 +4,9 @@ export type AuditOptions = { minBody: number; minSecondary: number; minTarget: n
 
 /**
  * Runs inside the page: fails on horizontal page scroll, clipped overflow, a title word wider
- * than its box, text under the minimum sizes, and interactive targets under 44px.
+ * than its box, text under the minimum sizes, interactive targets under 44px, and a fixed/sticky bar
+ * (as loaded, and a sticky bar once its natural place is below the fold) or a focusable element (page scrolled to the
+ * end) left under the visible mobile tab bar.
  * Self-contained on purpose: Playwright serialises it with `page.evaluate`.
  */
 export function auditLayout(options: AuditOptions): Failure[] {
@@ -119,6 +121,45 @@ export function auditLayout(options: AuditOptions): Failure[] {
         detail: `${Math.round(rect.width)}×${Math.round(rect.height)}px`,
       });
     }
+  }
+
+  const bar = document.querySelector(".tab-bar");
+  const zone = bar?.getBoundingClientRect();
+  const centre =
+    zone && document.elementFromPoint(zone.x + zone.width / 2, zone.y + zone.height / 2);
+  if (bar && zone && visible(bar) && centre && bar.contains(centre)) {
+    const flagged = new Set<Element>();
+    const check = (els: Element[]) => {
+      for (const el of els) {
+        if (flagged.has(el) || bar.contains(el) || el.contains(bar) || !visible(el)) continue;
+        if (el.getAttribute("tabindex") === "-1") continue;
+        const rect = el.getBoundingClientRect();
+        const across = rect.right > zone.left && rect.left < zone.right;
+        if (!across || rect.bottom <= zone.top + 0.5 || rect.top >= zone.bottom) continue;
+        flagged.add(el);
+        failures.push({
+          rule: "overlapped-by-tab-bar",
+          target: describe(el),
+          detail: `bottom ${Math.round(rect.bottom)} > tab bar top ${Math.round(zone.top)}`,
+        });
+      }
+    };
+    const bars = Array.from(document.querySelectorAll("body *")).filter((el) =>
+      /fixed|sticky/.test(getComputedStyle(el).position),
+    );
+    const scrollY = window.scrollY;
+    check(bars);
+    for (const el of bars.filter((b) => getComputedStyle(b).position === "sticky")) {
+      const inline = (el as HTMLElement).style;
+      inline.position = "static";
+      const natural = el.getBoundingClientRect().bottom + window.scrollY;
+      inline.position = "";
+      window.scrollTo({ top: natural - window.innerHeight + 40, behavior: "instant" });
+      check([el]);
+    }
+    window.scrollTo({ top: root.scrollHeight, behavior: "instant" });
+    check([...Array.from(targets), ...bars]);
+    window.scrollTo({ top: scrollY, behavior: "instant" });
   }
 
   return failures;
