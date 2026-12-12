@@ -35,8 +35,9 @@ def test_png_is_downscaled_to_webp_with_alpha_kept(client, owner) -> None:
         assert image.format == "WEBP"
         assert image.mode == "RGBA"
         assert image.size == (1024, 512)
-        assert image.getpixel((2, 2))[3] == 0
-        assert image.getpixel((600, 300))[3] == 255
+        corner, centre = image.getpixel((2, 2)), image.getpixel((600, 300))
+        assert isinstance(corner, tuple) and corner[3] == 0
+        assert isinstance(centre, tuple) and centre[3] == 255
 
 
 def test_webp_is_accepted_and_small_images_keep_their_size(client, owner) -> None:
