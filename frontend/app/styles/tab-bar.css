@@ -58,7 +58,6 @@
     line-height: 1.15;
     text-align: center;
     text-wrap: balance;
-    -webkit-tap-highlight-color: transparent;
     transition: transform calc(var(--dur-press) * var(--move-ui)) var(--ease-out);
   }
 

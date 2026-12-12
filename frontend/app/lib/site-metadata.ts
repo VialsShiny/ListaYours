@@ -14,6 +14,8 @@ export const siteMetadata: Metadata = {
   title: { default: `${voice.brand}.`, template: `%s — ${voice.brand}.` },
   description: voice.description,
   robots: { index: false, follow: false },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: voice.brand },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
   openGraph: {
     type: "website",

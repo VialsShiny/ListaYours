@@ -23,6 +23,7 @@ const SCREENS: Screen[] = [
   { name: "mentions-legales", path: "/mentions-legales", role: "anonymous" },
   { name: "confidentialite", path: "/politique-de-confidentialite", role: "anonymous" },
   { name: "introuvable", path: "/page-inexistante", role: "anonymous" },
+  { name: "hors-ligne", path: "/hors-ligne", role: "anonymous" },
   { name: "compte", path: "/parametres/compte", role: "visitor" },
   {
     name: "compte-photo",
