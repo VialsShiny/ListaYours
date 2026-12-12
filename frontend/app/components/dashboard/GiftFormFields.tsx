@@ -8,6 +8,7 @@ import { voice } from "@/content/voice";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Toggle } from "@/components/ui/toggle";
 import type { GiftFormValues } from "@/lib/gift-form";
+import { safeHttpUrl } from "@/lib/safe-url";
 import type { Category } from "@/lib/types";
 
 type GiftFormFieldsProps = {
@@ -24,6 +25,7 @@ export function GiftFormFields({
   onChange,
 }: GiftFormFieldsProps) {
   const f = voice.dashboard.gifts.fields;
+  const preview = safeHttpUrl(values.image_url);
   function set<K extends keyof GiftFormValues>(key: K, value: GiftFormValues[K]) {
     onChange({ ...values, [key]: value });
   }
@@ -74,7 +76,15 @@ export function GiftFormFields({
         value={values.image_url}
         onChange={(url) => set("image_url", url)}
       />
-      <ImageBackgroundTool imageUrl={values.image_url} />
+      {preview ? (
+        <div className="checkerboard flex justify-center self-start rounded-[12px] p-2">
+          <img src={preview} alt={f.imagePreview} className="max-h-40 max-w-full" />
+        </div>
+      ) : null}
+      <ImageBackgroundTool
+        imageUrl={values.image_url}
+        onImageSaved={(url) => set("image_url", url)}
+      />
       <div className="grid gap-5 sm:grid-cols-3">
         <Field id="gift-price" label={f.price}>
           {(describedBy) => (

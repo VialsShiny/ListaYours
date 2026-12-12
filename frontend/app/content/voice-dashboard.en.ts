@@ -106,6 +106,7 @@ export const dashboardEn = {
       urlPlaceholder: "https://www.example.com/product",
       category: "Category",
       noCategory: "None",
+      imagePreview: "Preview of the gift image",
     },
     validation: {
       name: "The gift needs a name.",
@@ -162,8 +163,7 @@ export const dashboardEn = {
     background: {
       open: "Remove the white background",
       close: "Close the tool",
-      intro: "Everything happens in your browser: nothing is sent.",
-      previewOnly: "Preview only: the gift image stays as it is.",
+      intro: "The background is removed in your browser.",
       tolerance: "Tolerance",
       file: "Or choose a file from your computer",
       loading: "Loading the image…",
@@ -172,6 +172,12 @@ export const dashboardEn = {
       blockedHint: "Download the image, then choose that file below.",
       unreadable: "This image could not be read.",
       preview: "Preview on a checkerboard: transparent areas show the pattern.",
+      use: "Use this image",
+      saving: "Saving the image…",
+      saved: "Image saved.",
+      saveFailed: "The image was not saved.",
+      tooHeavy: "The image is over 3 MB.",
+      retry: "Try again",
     },
   },
   rows: {

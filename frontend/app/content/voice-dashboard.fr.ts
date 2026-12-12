@@ -103,6 +103,7 @@ export const dashboard = {
       urlPlaceholder: "https://www.exemple.fr/produit",
       category: "Catégorie",
       noCategory: "Aucune",
+      imagePreview: "Aperçu de l'image du cadeau",
     },
     validation: {
       name: "Le nom du cadeau est obligatoire.",
@@ -159,8 +160,7 @@ export const dashboard = {
     background: {
       open: "Retirer le fond blanc",
       close: "Fermer l'outil",
-      intro: "Tout se passe dans ton navigateur : rien n'est envoyé.",
-      previewOnly: "Aperçu seulement : l'image du cadeau ne change pas.",
+      intro: "Le fond est retiré dans ton navigateur.",
       tolerance: "Tolérance",
       file: "Ou choisis un fichier de ton ordinateur",
       loading: "Chargement de l'image…",
@@ -169,6 +169,12 @@ export const dashboard = {
       blockedHint: "Télécharge l'image, puis choisis ce fichier ci-dessous.",
       unreadable: "Cette image n'a pas pu être lue.",
       preview: "Aperçu sur damier : les zones transparentes laissent voir le damier.",
+      use: "Utiliser cette image",
+      saving: "J'enregistre l'image…",
+      saved: "Image enregistrée.",
+      saveFailed: "L'image n'a pas été enregistrée.",
+      tooHeavy: "L'image dépasse 3 Mo.",
+      retry: "Réessayer",
     },
   },
   rows: {

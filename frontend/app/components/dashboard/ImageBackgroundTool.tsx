@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Spinner } from "@/components/feedback/Spinner";
+import { SaveCutOutButton } from "@/components/dashboard/SaveCutOutButton";
 import { Button } from "@/components/ui/button";
 import { voice } from "@/content/voice";
 import { safeHttpUrl } from "@/lib/safe-url";
@@ -36,10 +37,12 @@ function readFile(file: File): Promise<string> {
 
 /**
  * Removes the white background of the gift image entirely in the browser: the picture is drawn on a
- * canvas, filtered by `removeWhiteBackground` and shown in place on a checkerboard. Nothing is
- * uploaded or saved: `image_url` is a URL and the API has no gift-image upload.
+ * canvas, filtered by `removeWhiteBackground` and shown in place on a checkerboard. « Utiliser
+ * cette image » uploads the result and hands its URL to the form through `onImageSaved`.
  */
-export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
+type ImageBackgroundToolProps = { imageUrl: string; onImageSaved: (url: string) => void };
+
+export function ImageBackgroundTool({ imageUrl, onImageSaved }: ImageBackgroundToolProps) {
   const labels = voice.dashboard.gifts.background;
   const [open, setOpen] = useState(false);
   const [tolerance, setTolerance] = useState(DEFAULT_TOLERANCE);
@@ -114,9 +117,7 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
       aria-busy={status === "loading" || undefined}
       className="flex min-w-0 flex-col gap-3 rounded-[12px] border border-line p-4"
     >
-      <p className="field-help">
-        {labels.intro} {labels.previewOnly}
-      </p>
+      <p className="field-help">{labels.intro}</p>
       <label htmlFor="gift-image-tolerance" className="field-label">
         {labels.tolerance} : {tolerance}
       </label>
@@ -153,6 +154,15 @@ export function ImageBackgroundTool({ imageUrl }: { imageUrl: string }) {
       >
         <canvas ref={canvas} aria-label={labels.preview} className="max-h-64 max-w-full" />
       </div>
+      {status === "ready" ? (
+        <SaveCutOutButton
+          canvas={canvas}
+          onSaved={(url) => {
+            onImageSaved(url);
+            setOpen(false);
+          }}
+        />
+      ) : null}
       <Button variant="text" size="sm" className="self-start" onClick={() => setOpen(false)}>
         {labels.close}
       </Button>

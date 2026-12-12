@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mockApi, settle, signInAs } from "./fixtures";
+import { IMAGE_ID, mockApi, settle, signInAs } from "./fixtures";
 import { auditLayout } from "./layout-audit";
 
 const SVG = Buffer.from(
@@ -27,7 +27,6 @@ for (const dark of [false, true]) {
     );
     expect(corner).toBe(0);
     await expect(page.locator("a[download], [download]")).toHaveCount(0);
-    await expect(page.getByText("Aperçu seulement")).toBeVisible();
     await page.getByLabel(/Tolérance/).fill("60");
     await page.screenshot({
       path: `e2e/screenshots/fond-blanc-300${dark ? "-sombre" : ""}.png`,
@@ -37,8 +36,22 @@ for (const dark of [false, true]) {
       minSecondary: 12,
       minTarget: 44,
     });
-    expect(overflow.filter((f) => /Fermer|range|file|canvas|checkerboard/.test(f.target))).toEqual(
-      [],
+    expect(
+      overflow.filter((f) => /Fermer|Utiliser|range|file|canvas|checkerboard/.test(f.target)),
+    ).toEqual([]);
+
+    const upload = page.waitForRequest((req) => req.url().endsWith("/api/owner/images"));
+    await page.getByRole("button", { name: "Utiliser cette image" }).click();
+    expect((await upload).headers()["content-type"]).toMatch(/^image\/(webp|png)$/);
+    const saved = `${new URL(page.url()).origin}/api/images/${IMAGE_ID}`;
+    await expect(page.getByText("Image enregistrée.")).toBeVisible();
+    await expect(page.locator("#gift-image")).toHaveValue(saved);
+    await expect(page.getByRole("img", { name: "Aperçu de l'image du cadeau" })).toBeVisible();
+    await page.locator("#gift-name").fill("Cadeau détouré");
+    const create = page.waitForRequest(
+      (req) => req.method() === "POST" && req.url().endsWith("/api/owner/gifts"),
     );
+    await page.getByRole("button", { name: "Enregistrer" }).click();
+    expect((await create).postDataJSON().image_url).toBe(saved);
   });
 }
