@@ -188,6 +188,7 @@ export const voiceEn = {
     text: "This page does not exist, my wishes do.",
     back: "Back to the home page",
   },
+  offline: { title: "Offline", text: "The list needs a connection to show up." },
   theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
   locale: { label: "Language", fr: "Français", en: "English" },
   account: accountEn,

@@ -233,3 +233,10 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 | Tableau de bord | Débord de la barre collante `-mx-[16px]` codé en dur | `-mx-(--space-4)` (un `-mx-4` en rem débordait de 4 px avec le texte à 125 %) |
 - Follow-up: the tab bar is hidden on the gift page so the 300 × 640 contract (L2) passes again; `hidesTabBar` unit-tested, `list-300`, `background-tool` and `price-refresh` specs green (16/16).
 - Follow-up: the mobile menu became a bottom sheet (slide-up, swipe-down dismiss) through the existing Drawer; unused full-screen menu styles removed; `global-ui`, `identity`, `account-delete` and the responsive menu overlays green.
+
+## 34. Installable PWA with an offline page — branch `feat/pwa` (2026-12-12)
+- Changed: `app/manifest.ts` (standalone, portrait, light `--bg`, 192/512 `any` + 512 `maskable` icons rendered by `scripts/render-brand-icons.mjs`), hand-written `public/sw.js` registered in production by `PwaRegister`, offline page `/hors-ligne`, `appleWebApp` + manifest metadata, `worker-src 'self'`, `no-store` on `/sw.js`, global `-webkit-tap-highlight-color: transparent` (decisions 100–102).
+- Ran: lint, prettier, typecheck, vitest (162), build, `e2e/pwa.spec.ts` (3), `e2e/responsive.spec.ts` (304, `hors-ligne` added) and a production check (`next start`: worker controls the page, offline navigation shows the styled page, no CSP error).
+- Passed: all; responsive 285/304 on the first run, the 19 timeouts (mocked API under load, none on `/hors-ligne`) passed on reruns.
+- Failed: nothing caused by this change.
+- Remains: install and standalone behaviour on a real iPhone and Android device.

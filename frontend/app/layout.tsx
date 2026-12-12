@@ -8,6 +8,7 @@ import { siteMetadata } from "@/lib/site-metadata";
 import { LOCALE_BOOT_SCRIPT } from "@/lib/locale";
 import { THEME_BOOT_SCRIPT, THEME_COLORS } from "@/lib/theme";
 import { LocaleBoundary } from "@/components/layout/LocaleBoundary";
+import { PwaRegister } from "@/components/layout/PwaRegister";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <LocaleBoundary>
             <SiteShell>{children}</SiteShell>
             <Toasts />
+            <PwaRegister />
           </LocaleBoundary>
         </AuthProvider>
       </body>

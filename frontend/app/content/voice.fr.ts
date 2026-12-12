@@ -187,6 +187,7 @@ export const voiceFr = {
     text: "Cette page n'existe pas, mes envies si.",
     back: "Retour à l'accueil",
   },
+  offline: { title: "Hors ligne", text: "La liste a besoin d'une connexion pour s'afficher." },
   theme: { label: "Thème", system: "Système", light: "Clair", dark: "Sombre" },
   locale: { label: "Langue", fr: "Français", en: "English" },
   account,

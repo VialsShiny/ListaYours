@@ -153,3 +153,18 @@ appliquée sur `<html lang>` avant le premier rendu et changée par le sélecteu
   `tests/no-french.test.ts` échoue sur toute lettre accentuée hors de `app/content`.
 - Tutoiement en français, deuxième personne amicale en anglais ; `tests/voice.test.ts` vérifie
   l'absence de « vous », la longueur des lignes et la parité des clés.
+
+## 9. PWA
+
+Le site s'installe (manifeste `app/manifest.ts`, icônes `public/icons/`) et tolère la coupure
+réseau grâce à `public/sw.js`, enregistré seulement en production (décisions 100–102).
+
+- Les pages et les appels `/api/*` ne sont jamais mis en cache, sauf `GET /api/images/*` ; une
+  navigation sans réseau affiche `/hors-ligne`.
+- Les fichiers `/_next/static` portent un hash : un déploiement n'impose rien. Changer la page
+  hors ligne, les icônes, les polices de `public/fonts` (mêmes noms) ou les règles de `sw.js`
+  impose d'incrémenter `VERSION` dans `sw.js` : au prochain passage, le nouveau worker
+  s'installe, prend la main et efface les anciens caches.
+- Icônes : modifier `app/icon.svg`, puis `node scripts/render-brand-icons.mjs` depuis `frontend/`.
+- Tester le worker : `npm run build && npm run start`, puis l'onglet Application des DevTools
+  (mode hors ligne) ; `e2e/pwa.spec.ts` l'enregistre à la main sur `next dev`.
