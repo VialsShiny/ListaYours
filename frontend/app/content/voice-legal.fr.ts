@@ -2,7 +2,7 @@
  * Legal pages (French only for now). The owner fills in `contactEmail` before the site is shared;
  * hosts and addresses must be checked against each provider's current legal notice.
  */
-const contactEmail = "[ADRESSE E-MAIL DE CONTACT À RENSEIGNER]";
+const contactEmail = "thibault192008@gmail.com";
 
 type LegalSection = { title: string; paragraphs: string[] };
 
@@ -24,7 +24,7 @@ export const legalFr = {
         paragraphs: [
           "ListaYours est édité à titre non professionnel par son propriétaire, personne physique, qui est aussi l'auteur de la liste publiée.",
           "Conformément à l'article 6 de la loi du 21 juin 2004 pour la confiance dans l'économie numérique, son identité et son adresse ont été communiquées aux hébergeurs ci-dessous et ne sont pas publiées ici.",
-          `Directeur de la publication : le propriétaire du site. Contact : ${contactEmail}`,
+          `Directeur de la publication : Thibault. Contact : ${contactEmail}`,
         ],
       },
       {

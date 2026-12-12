@@ -46,14 +46,14 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
         <span>{voice.nav.menu}</span>
       </DrawerTrigger>
       <DrawerContent className="md:hidden" aria-label={voice.nav.menuLabel}>
-        <div className="nav shrink-0 px-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2">
           <span className="wordmark">{voice.brand}</span>
           <DrawerClose className="btn btn-sm" aria-label={voice.nav.closeMenu}>
             {voice.nav.close}
             <X className="size-4" aria-hidden="true" />
           </DrawerClose>
         </div>
-        <DrawerBody className="flex flex-col pt-2">
+        <DrawerBody className="flex flex-col pt-2 pb-6">
           <nav aria-label={voice.nav.navLabel} className="flex flex-col px-1">
             <ul className="flex flex-col">
               {nav.links.map((item) => (
@@ -75,8 +75,10 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
               ))}
             </ul>
           </nav>
-          <ThemeSwitch className="hairline pt-4 pb-2" />
-          <LocaleSwitch className="pb-2" />
+          <div className="hairline flex flex-col gap-2 pt-4 pb-2">
+            <ThemeSwitch />
+            <LocaleSwitch />
+          </div>
           {user ? (
             <MobileIdentity
               user={user}
