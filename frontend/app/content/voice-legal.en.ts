@@ -4,7 +4,7 @@ import type { legalFr } from "@/content/voice-legal.fr";
  * English legal pages, a full translation of `voice-legal.fr.ts`. The owner fills in
  * `contactEmail` before the site is shared; the French text stays the reference for the hosts.
  */
-const contactEmail = "[CONTACT E-MAIL ADDRESS TO FILL IN]";
+const contactEmail = "thibault192008@gmail.com";
 
 export const legalEn = {
   contactEmail,
@@ -24,7 +24,7 @@ export const legalEn = {
         paragraphs: [
           "ListaYours is published on a non-professional basis by its owner, a private individual, who is also the author of the published list.",
           "In accordance with article 6 of the French law of 21 June 2004 on confidence in the digital economy, their identity and address have been given to the hosts below and are not published here.",
-          `Publication director: the site owner. Contact: ${contactEmail}`,
+          `Publication director: Thibault. Contact: ${contactEmail}`,
         ],
       },
       {

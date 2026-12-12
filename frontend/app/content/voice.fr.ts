@@ -79,7 +79,7 @@ export const voiceFr = {
     here: "Par ici",
     home: "Accueil",
     you: "Toi",
-    signature: "Fait main, avec soin.",
+    signature: "Fait main par Thibault, avec soin.",
   },
   auth: {
     login: {

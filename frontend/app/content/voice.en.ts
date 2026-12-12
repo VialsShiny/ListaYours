@@ -81,7 +81,7 @@ export const voiceEn = {
     here: "Around here",
     home: "Home",
     you: "You",
-    signature: "Handmade, with care.",
+    signature: "Handmade by Thibault, with care.",
   },
   auth: {
     login: {
