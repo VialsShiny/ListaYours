@@ -240,3 +240,6 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Passed: all; responsive 285/304 on the first run, the 19 timeouts (mocked API under load, none on `/hors-ligne`) passed on reruns.
 - Failed: nothing caused by this change.
 - Remains: install and standalone behaviour on a real iPhone and Android device.
+
+## 35. Owner edit sheet on the public list — branch `feat/admin-sheet` (2026-12-12)
+- Changed: `components/wishlist/OwnerEditSheet.tsx` (owner-only "Modifier" button, bottom sheet of admin links), optional `action` slot in `WishlistHeader`, `list.edit` strings in both dictionaries (decision 103). Ran: vitest (165, `owner-edit-sheet.test.tsx` added), typecheck, eslint, prettier, `e2e/owner-edit-sheet.spec.ts` (5, 390/1280 light/dark + visitor) and the responsive `liste-proprietaire` cases (17), all green.
