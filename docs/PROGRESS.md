@@ -247,3 +247,5 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Passed: all.
 - Failed: nothing.
 - Remains: checking the cutout on real product photos (JPEG noise, shadows touching the border).
+## 36. Owner edit sheet on the public list — branch `feat/admin-sheet` (2026-12-12)
+- Changed: `components/wishlist/OwnerEditSheet.tsx` (owner-only "Modifier" button, bottom sheet of admin links), optional `action` slot in `WishlistHeader`, `list.edit` strings in both dictionaries (decision 103). Ran: vitest (165, `owner-edit-sheet.test.tsx` added), typecheck, eslint, prettier, `e2e/owner-edit-sheet.spec.ts` (5, 390/1280 light/dark + visitor) and the responsive `liste-proprietaire` cases (17), all green.

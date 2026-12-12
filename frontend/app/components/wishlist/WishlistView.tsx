@@ -9,6 +9,7 @@ import { Notice } from "@/components/feedback/Notice";
 import { CategoryBar } from "@/components/wishlist/CategoryBar";
 import { CategorySection } from "@/components/wishlist/CategorySection";
 import { GiftGridSkeleton } from "@/components/wishlist/GiftCardSkeleton";
+import { OwnerEditSheet } from "@/components/wishlist/OwnerEditSheet";
 import { GiftNavigator } from "@/components/wishlist/GiftNavigator";
 import type { ViewerRole } from "@/components/wishlist/ReservationControl";
 import { WishlistHeader } from "@/components/wishlist/WishlistHeader";
@@ -93,6 +94,7 @@ export function WishlistView({ slug }: { slug: string }) {
         view={view}
         hrefFor={hrefFor}
         onSelect={switchTo}
+        action={<OwnerEditSheet viewer={viewer} />}
       />
       {viewer === "anonymous" ? (
         <div className="container mt-6">

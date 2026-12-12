@@ -3,6 +3,7 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { voice } from "@/content/voice";
 import { ViewSwitch } from "@/components/wishlist/ViewSwitch";
+import type { ReactNode } from "react";
 import type { ViewMode } from "@/hooks/use-view-mode";
 import type { WishlistSummary } from "@/lib/types";
 
@@ -12,10 +13,12 @@ type WishlistHeaderProps = {
   view: ViewMode;
   hrefFor: (mode: ViewMode) => string;
   onSelect: (mode: ViewMode) => void;
+  action?: ReactNode;
 };
 
 /**
- * Eyebrow, huge list title with the accent period, and the Naviguer / Grille switch.
+ * Eyebrow, huge list title with the accent period, the Naviguer / Grille switch and an
+ * optional owner action above it.
  */
 export function WishlistHeader({
   wishlist,
@@ -23,6 +26,7 @@ export function WishlistHeader({
   view,
   hrefFor,
   onSelect,
+  action,
 }: WishlistHeaderProps) {
   return (
     <PageHero
@@ -32,6 +36,7 @@ export function WishlistHeader({
       userContent
       aside={
         <>
+          {action}
           <ViewSwitch
             view={view}
             hrefFor={hrefFor}
