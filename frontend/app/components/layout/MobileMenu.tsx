@@ -3,8 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { voice } from "@/content/voice";
-import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
 import { LocaleSwitch } from "@/components/layout/LocaleSwitch";
 import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 import { MobileIdentity } from "@/components/layout/MobileIdentity";
@@ -20,9 +26,11 @@ type MobileMenuProps = {
 };
 
 /**
- * Full-screen menu under 768px, opened from the last tab of `MobileTabBar`: large links separated by hairlines first, then the theme, then
- * the signed-in identity (or the sign-in actions for anonymous readers) at the bottom.
- * Base UI's Dialog provides the focus trap, Escape and scroll lock; the menu closes on navigation.
+ * Bottom sheet under 768px, opened from the last tab of `MobileTabBar`: it slides up from the
+ * tab bar and can be swiped back down, so the menu visibly arrives and leaves. Large links
+ * first, then the theme and the language, then the signed-in identity (or the sign-in actions).
+ * The Drawer primitive provides the focus trap, Escape, scroll lock and the swipe; the menu
+ * closes on navigation.
  */
 export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -32,31 +40,31 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
   }, [pathname]);
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="tab-bar-item" aria-label={voice.nav.openMenu}>
+    <Drawer placement="bottom" open={open} onOpenChange={setOpen}>
+      <DrawerTrigger className="tab-bar-item" aria-label={voice.nav.openMenu}>
         <Menu aria-hidden="true" />
         <span>{voice.nav.menu}</span>
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Popup className="ly-menu-popup md:hidden" aria-label={voice.nav.menuLabel}>
-          <div className="nav">
-            <span className="wordmark">{voice.brand}</span>
-            <Dialog.Close className="btn btn-sm" aria-label={voice.nav.closeMenu}>
-              {voice.nav.close}
-              <X className="size-4" aria-hidden="true" />
-            </Dialog.Close>
-          </div>
-          <nav aria-label={voice.nav.navLabel} className="flex flex-1 flex-col px-1 pt-6">
+      </DrawerTrigger>
+      <DrawerContent className="md:hidden" aria-label={voice.nav.menuLabel}>
+        <div className="nav shrink-0 px-4">
+          <span className="wordmark">{voice.brand}</span>
+          <DrawerClose className="btn btn-sm" aria-label={voice.nav.closeMenu}>
+            {voice.nav.close}
+            <X className="size-4" aria-hidden="true" />
+          </DrawerClose>
+        </div>
+        <DrawerBody className="flex flex-col pt-2">
+          <nav aria-label={voice.nav.navLabel} className="flex flex-col px-1">
             <ul className="flex flex-col">
               {nav.links.map((item) => (
                 <li key={item.href} className="hairline">
                   <Link
                     href={item.href}
                     aria-current={isActiveHref(item.href, pathname) ? "page" : undefined}
-                    className="flex min-h-[84px] items-center justify-between gap-4"
+                    className="flex min-h-[72px] items-center justify-between gap-4"
                     onClick={() => setOpen(false)}
                   >
-                    <span className="display min-w-0 text-[clamp(1.25rem,8vw,2.75rem)] tracking-[-0.045em]">
+                    <span className="display min-w-0 text-[clamp(1.25rem,7vw,2.5rem)] tracking-[-0.045em]">
                       {item.label}
                     </span>
                     <span aria-hidden="true" className="text-[22px] text-accent">
@@ -96,8 +104,8 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
               </Link>
             ))}
           </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
   );
 }
