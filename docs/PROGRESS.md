@@ -212,3 +212,22 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Changed (API): table `images` (migration 0006), `POST /api/owner/images` and public `GET /api/images/{id}` (`routers/images.py`, `services/image_service.py`, `utils/images.prepare_gift_image`, `schemas/image.py`), orphan purge in the start-up and daily purge; decision 94.
 - Ran: API `pytest -q`, `ruff check`, `ruff format --check`, `mypy app`, with `tests/images/` (upload, alpha, 413/415/422, roles, public headers, purge, owner cascade).
 - Remains: `gifts.image_url` still requires an absolute `http(s)` URL, so the client stores the site origin plus `/api/images/<id>`.
+- Changed (frontend): « Actualiser le prix » (`lib/price-refresh.ts`, `hooks/use-price-refresh.ts`, `RefreshableGiftRow`, `PriceRefreshButton`, row swipe and `⋯` menu, retry toast); `MobileTabBar` under 768 px with `--tab-bar-h` (`styles/tab-bar.css`), the menu tab replacing the header trigger; bars, sheets, toasts and page end offset above it; the cut-out image saved through `POST /api/owner/images` (`lib/image-export.ts`, `SaveCutOutButton`, form image preview) and no download link; mobile paddings moved onto the `--space-*` scale; decisions 95–97.
+- Ran (frontend): `npm run lint`, `prettier --check .`, `tsc --noEmit`, `vitest run` (35 files, 159 tests, new `price-refresh` and `image-export`), `next build`, Playwright in two shards (379 tests: 360 passed first time, 17 load timeouts green on rerun, 2 real failures left, see below), with `e2e/price-refresh.spec.ts` (PATCH body is exactly price/old price/currency), the upload in `e2e/background-tool.spec.ts`, and the `overlapped-by-tab-bar` audit rule at 375 and 390 px, light and dark.
+- Remains: `list-300` L2 (gift page at 300 × 640) is 9 px short: the price ends under the two-row action bar now that the tab bar takes 64 px; two fix attempts (smaller photo) were spent, the next step is a decision (shorter header on that page, or hide the tab bar on the gift page). On iOS the tab bar stays under the keyboard and the action bar keeps no extra safe-area padding above it.
+
+### Audit at 375 / 390 px (tab bar visible)
+
+| Page | Problème trouvé | Correction appliquée |
+|---|---|---|
+| Toutes les pages (accueil, connexion, inscription, réservations, tableau de bord, listes, cadeau, mentions, compte, 404) | En fin de page, les boutons Français / English du pied de page passent sous la barre d'onglets (bas 856 > haut de la barre 836) | `body` : `padding-bottom: calc(var(--tab-bar-h) + var(--space-4))` sous 768 px |
+| Tableau de bord | La barre collante « Ajouter un cadeau » colle à `bottom: 0`, sous la barre d'onglets (bas 860 > 836) | `.sticky-bar { bottom: var(--tab-bar-h) }`, marge de sécurité iOS retirée quand la barre d'onglets la porte |
+| Liste (naviguer, propriétaire), page cadeau | La barre d'action fixe (copier, compteur, Voir, Réserver, Catégories) est entièrement sous la barre d'onglets ; « Catégories » n'est plus cliquable | `.action-bar { bottom: var(--tab-bar-h) }`, padding du `body` = barre d'action + `max(--tab-bar-h, safe area)` |
+| Tiroir cadeau / import (feuille du bas) | La feuille descend jusqu'à 900 px, sous la barre d'onglets | `.ly-sheet-popup { bottom: var(--tab-bar-h) }`, hauteur `100dvh - --space-8 - --tab-bar-h`, `interactive-widget=resizes-content` pour le clavier |
+| Toasts (toutes pages) | Décalage mobile fixe de 136 px, sous la barre d'onglets entre 600 et 767 px | `offset` / `mobileOffset` Sonner en `calc(… + var(--tab-bar-h))` |
+| Page cadeau (300 × 640) | Titre et prix passent sous la barre d'action remontée | Photo `26dvh - 0.75 × --tab-bar-h` sur téléphone ; il manque encore 9 px (voir Remains) |
+| Connexion, inscription, réservations, compte, tableau de bord, mentions, listes, 404 | Haut de page à 40 px (`pt-10`), hors échelle | `pt-8` (32 px, `--space-6`) sous 768 px, desktop inchangé |
+| Compte, 404 | Espacements 40 / 28 px (`gap-10`, `gap-7`) | `gap-8` / `gap-6` sous 768 px |
+| En-tête et menu plein écran | Marges 14 / 6 / 20 / 28 px | `--space-3`, `--space-2`, `--space-5`, `--space-6` |
+| Pied de page | `pb-10` (40 px) | `pb-8 md:pb-10` |
+| Tableau de bord | Débord de la barre collante `-mx-[16px]` codé en dur | `-mx-(--space-4)` (un `-mx-4` en rem débordait de 4 px avec le texte à 125 %) |
