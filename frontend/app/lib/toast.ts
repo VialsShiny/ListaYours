@@ -40,3 +40,10 @@ export function notifyUndo(message: string, { undoLabel, onUndo, onExpire }: Und
     onDismiss: expire,
   });
 }
+
+/**
+ * An error toast whose action runs the failed step again.
+ */
+export function notifyRetry(message: string, retryLabel: string, onRetry: () => void) {
+  toast.error(message, { action: { label: retryLabel, onClick: onRetry } });
+}

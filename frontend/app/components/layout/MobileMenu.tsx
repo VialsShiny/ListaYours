@@ -20,7 +20,7 @@ type MobileMenuProps = {
 };
 
 /**
- * Full-screen menu under 768px: large links separated by hairlines first, then the theme, then
+ * Full-screen menu under 768px, opened from the last tab of `MobileTabBar`: large links separated by hairlines first, then the theme, then
  * the signed-in identity (or the sign-in actions for anonymous readers) at the bottom.
  * Base UI's Dialog provides the focus trap, Escape and scroll lock; the menu closes on navigation.
  */
@@ -33,9 +33,9 @@ export function MobileMenu({ nav, pathname, user, avatarUrl, onSignOut }: Mobile
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="btn btn-primary btn-sm md:hidden" aria-label={voice.nav.openMenu}>
-        {voice.nav.menu}
-        <Menu className="size-4" aria-hidden="true" />
+      <Dialog.Trigger className="tab-bar-item" aria-label={voice.nav.openMenu}>
+        <Menu aria-hidden="true" />
+        <span>{voice.nav.menu}</span>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Popup className="ly-menu-popup md:hidden" aria-label={voice.nav.menuLabel}>

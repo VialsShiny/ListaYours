@@ -33,6 +33,15 @@ export const voiceEn = {
     closeMenu: "Close the menu",
     closePanel: "Close the panel",
     skip: "Skip to content",
+    tabs: {
+      label: "Shortcuts",
+      list: "List",
+      dashboard: "Dashboard",
+      reservations: "My reservations",
+      account: "Account",
+      login: "Sign in",
+      register: "Sign up",
+    },
   },
   landing: {
     ghost: "WISHES",

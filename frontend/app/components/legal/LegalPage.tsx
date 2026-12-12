@@ -14,7 +14,7 @@ export function LegalPage({ kind }: LegalPageProps) {
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} />
-      <div className="container flex max-w-3xl flex-col gap-8 pt-10 pb-12 md:pt-14">
+      <div className="container flex max-w-3xl flex-col gap-8 pt-8 pb-12 md:pt-14">
         <Notice>{legal.reviewNote}</Notice>
         {sections.map((section) => (
           <section key={section.title} className="flex flex-col gap-3">

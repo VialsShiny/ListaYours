@@ -58,6 +58,8 @@ const USERS = {
 
 export type Identity = { displayName?: string; avatar?: boolean };
 
+export const IMAGE_ID = "8f14e45f-ceea-467a-9575-6f1d2c3b4a5e";
+
 const AVATAR_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#cf3328"/></svg>';
 
@@ -86,6 +88,14 @@ const OWNER_WISHLIST = {
   created_at: "2026-10-01T10:00:00Z",
   updated_at: "2026-11-01T10:00:00Z",
 };
+
+/**
+ * The owner dashboard payload (`GET /api/owner/wishlist`), for specs that tweak it.
+ */
+export function ownerData() {
+  const gifts = GIFTS.map(({ is_reserved: _r, reserved_by_me: _m, ...gift }) => gift);
+  return { wishlist: OWNER_WISHLIST, categories: CATEGORIES, gifts };
+}
 
 /**
  * Answers every `/api/**` call with fixture data so the pages render without the API.
@@ -120,9 +130,12 @@ export async function mockApi(page: Page, role: Role, identity: Identity = {}): 
       return route.fulfill({ status: 200, contentType: "image/svg+xml", body: AVATAR_SVG });
     }
     if (path === "/api/me/reservations") return json(role === "visitor" ? RESERVATIONS : []);
-    if (path === "/api/owner/wishlist") {
-      const gifts = GIFTS.map(({ is_reserved: _r, reserved_by_me: _m, ...gift }) => gift);
-      return json({ wishlist: OWNER_WISHLIST, categories: CATEGORIES, gifts });
+    if (path === "/api/owner/wishlist") return json(ownerData());
+    if (path === "/api/owner/images" && route.request().method() === "POST") {
+      return json({ id: IMAGE_ID, url: `/api/images/${IMAGE_ID}`, width: 80, height: 60 }, 201);
+    }
+    if (path.startsWith("/api/images/")) {
+      return route.fulfill({ status: 200, contentType: "image/svg+xml", body: AVATAR_SVG });
     }
     return json({ detail: "Mock sans réponse pour cette route" }, 404);
   });

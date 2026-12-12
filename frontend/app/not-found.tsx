@@ -7,7 +7,7 @@ import { MicroLabel } from "@/components/layout/MicroLabel";
 
 export default function NotFound() {
   return (
-    <section className="title-column container flex flex-1 flex-col gap-7 pt-10 md:pt-16">
+    <section className="title-column container flex flex-1 flex-col gap-6 pt-8 md:gap-7 md:pt-16">
       <MicroLabel>{voice.notFound.eyebrow}</MicroLabel>
       <DisplayTitle
         size="hero"

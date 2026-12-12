@@ -13,9 +13,20 @@ from app.config import get_settings
 from app.db.session import SessionLocal
 from app.middleware import csrf_guard, proxy_gate, security_headers
 from app.purge_deleted_accounts import purge_deleted_accounts
-from app.routers import account, auth, owner_categories, owner_gifts, owner_wishlist, public, reservations, scrape
+from app.routers import (
+    account,
+    auth,
+    images,
+    owner_categories,
+    owner_gifts,
+    owner_wishlist,
+    public,
+    reservations,
+    scrape,
+)
 from app.services import exchange_rates
 from app.services.errors import ServiceError
+from app.services.image_service import purge_orphan_images
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
@@ -24,12 +35,17 @@ logger = logging.getLogger(__name__)
 PURGE_INTERVAL_SECONDS = 24 * 60 * 60
 
 
-def _purge_expired_accounts() -> None:
+def _purge_expired_rows() -> None:
     try:
         with SessionLocal() as db:
             purge_deleted_accounts(db)
     except SQLAlchemyError:
         logger.exception("Account purge skipped")
+    try:
+        with SessionLocal() as db:
+            purge_orphan_images(db)
+    except SQLAlchemyError:
+        logger.exception("Image purge skipped")
 
 
 def _warm_up_rates() -> None:
@@ -41,13 +57,13 @@ def _warm_up_rates() -> None:
 async def _purge_daily() -> None:
     while True:
         await asyncio.sleep(PURGE_INTERVAL_SECONDS)
-        await run_in_threadpool(_purge_expired_accounts)
+        await run_in_threadpool(_purge_expired_rows)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Single replica, no cron: purge at start-up, then once a day while the process lives."""
-    await run_in_threadpool(_purge_expired_accounts)
+    await run_in_threadpool(_purge_expired_rows)
     if settings.environment != "test":
         await run_in_threadpool(_warm_up_rates)
     task = asyncio.create_task(_purge_daily())
@@ -98,6 +114,8 @@ for router in (
     owner_wishlist.router,
     owner_categories.router,
     owner_gifts.router,
+    images.owner_router,
+    images.public_router,
     public.router,
     reservations.router,
 ):

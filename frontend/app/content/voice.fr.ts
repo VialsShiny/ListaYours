@@ -31,6 +31,15 @@ export const voiceFr = {
     closeMenu: "Fermer le menu",
     closePanel: "Fermer le panneau",
     skip: "Aller au contenu",
+    tabs: {
+      label: "Raccourcis",
+      list: "Liste",
+      dashboard: "Tableau de bord",
+      reservations: "Mes réservations",
+      account: "Compte",
+      login: "Connexion",
+      register: "Inscription",
+    },
   },
   landing: {
     ghost: "ENVIES",

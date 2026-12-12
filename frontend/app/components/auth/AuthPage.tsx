@@ -13,7 +13,7 @@ import { MicroLabel } from "@/components/layout/MicroLabel";
 export function AuthPage({ mode }: { mode: "login" | "register" }) {
   const copy = voice.auth[mode];
   return (
-    <section className="container grid flex-1 gap-8 pt-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-start lg:gap-12 lg:pt-20">
+    <section className="container grid flex-1 gap-8 pt-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-start lg:gap-12 lg:pt-20">
       <div className="title-column flex flex-col gap-5 md:gap-7">
         <MicroLabel>{copy.eyebrow}</MicroLabel>
         <DisplayTitle

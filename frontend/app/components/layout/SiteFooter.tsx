@@ -26,7 +26,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="container mt-auto pt-12 pb-10">
+    <footer className="container mt-auto pt-12 pb-8 md:pb-10">
       <div className="hairline flex flex-col gap-8 pt-8 md:flex-row md:justify-between">
         <div className="flex max-w-xs flex-col gap-3">
           <p className="wordmark">{voice.brand}</p>

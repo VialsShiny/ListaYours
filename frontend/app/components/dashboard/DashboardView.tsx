@@ -15,7 +15,7 @@ export function DashboardView() {
   return (
     <>
       <PageHero eyebrow={voice.dashboard.eyebrow} title={voice.dashboard.title} />
-      <section className="container flex-1 pt-10">
+      <section className="container flex-1 pt-8 md:pt-10">
         {status === "loading" ? <Spinner centered label={voice.reservations.checking} /> : null}
         {status === "anonymous" ? (
           <p className="text-secondary text-soft">{voice.reservations.redirect}</p>

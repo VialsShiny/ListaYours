@@ -27,17 +27,17 @@ AVATAR_HEADERS = {
 }
 
 
-async def read_bounded_body(request: Request, limit: int) -> bytes:
+async def read_bounded_body(request: Request, limit: int, too_heavy: str = TOO_HEAVY) -> bytes:
     """Read the raw upload while refusing anything above `limit`, before and during the transfer."""
     declared = request.headers.get("content-length", "")
     if declared.isdigit() and int(declared) > limit:
-        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, TOO_HEAVY)
+        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, too_heavy)
     chunks: list[bytes] = []
     size = 0
     async for chunk in request.stream():
         size += len(chunk)
         if size > limit:
-            raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, TOO_HEAVY)
+            raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, too_heavy)
         chunks.append(chunk)
     return b"".join(chunks)
 

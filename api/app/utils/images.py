@@ -9,10 +9,13 @@ MAX_PIXELS = 16_000_000
 WORKING_SIDE = 1024
 AVATAR_SIDE = 256
 AVATAR_MEDIA_TYPE = "image/webp"
+MAX_GIFT_IMAGE_BYTES = 3 * 1024 * 1024
+GIFT_IMAGE_SIDE = 1024
 TILE_RGB = (237, 237, 237)
 
 NOT_AN_IMAGE = "Ce fichier n'est pas une image JPEG, PNG ou WebP."
 TOO_HEAVY = "La photo dépasse 2 Mo."
+GIFT_IMAGE_TOO_HEAVY = "L'image dépasse 3 Mo."
 TOO_LARGE = f"La photo est trop grande ({MAX_SIDE} px de côté maximum)."
 UNREADABLE = "La photo n'a pas pu être lue."
 
@@ -59,6 +62,24 @@ def prepare_avatar(data: bytes) -> bytes:
             output = BytesIO()
             flat.save(output, format="WEBP", quality=85, method=4)
             return output.getvalue()
+    except Image.DecompressionBombError as error:
+        raise ImageError(TOO_LARGE) from error
+    except (OSError, ValueError) as error:
+        raise ImageError(UNREADABLE) from error
+
+
+def prepare_gift_image(data: bytes) -> tuple[bytes, int, int]:
+    """Validate a gift picture and return it as a WebP of at most 1024 px, transparency kept, metadata dropped."""
+    if len(data) > MAX_GIFT_IMAGE_BYTES:
+        raise ImageError(GIFT_IMAGE_TOO_HEAVY)
+    _probe(data)
+    try:
+        with Image.open(BytesIO(data)) as source:
+            source.thumbnail((GIFT_IMAGE_SIDE, GIFT_IMAGE_SIDE))
+            upright = (ImageOps.exif_transpose(source) or source).convert("RGBA")
+            output = BytesIO()
+            upright.save(output, format="WEBP", quality=85, lossless=False, method=4)
+            return output.getvalue(), upright.width, upright.height
     except Image.DecompressionBombError as error:
         raise ImageError(TOO_LARGE) from error
     except (OSError, ValueError) as error:

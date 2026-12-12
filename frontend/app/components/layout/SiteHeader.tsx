@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { IdentityMenu } from "@/components/layout/IdentityMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { useAuth } from "@/hooks/use-auth";
 import { useAvatarUrl } from "@/hooks/use-avatar-url";
 import { usePublicWishlists } from "@/hooks/use-public-wishlist";
@@ -21,7 +22,8 @@ export function SiteHeader() {
   const wishlists = usePublicWishlists();
   const firstSlug = wishlists.data?.[0]?.slug;
   const role: NavRole = isOwner ? "owner" : status === "authenticated" ? "visitor" : "anonymous";
-  const nav = buildNav(role, firstSlug ? `/l/${firstSlug}` : null);
+  const listHref = firstSlug ? `/l/${firstSlug}` : null;
+  const nav = buildNav(role, listHref);
 
   return (
     <div className="nav-wrap">
@@ -59,14 +61,21 @@ export function SiteHeader() {
             <IdentityMenu user={user} avatarUrl={avatarUrl} onSignOut={askSignOut} />
           ) : null}
         </div>
-        <MobileMenu
-          nav={nav}
-          pathname={pathname}
-          user={nav.showSignOut ? user : null}
-          avatarUrl={avatarUrl}
-          onSignOut={askSignOut}
-        />
       </header>
+      <MobileTabBar
+        role={role}
+        listHref={listHref}
+        pathname={pathname}
+        menu={
+          <MobileMenu
+            nav={nav}
+            pathname={pathname}
+            user={nav.showSignOut ? user : null}
+            avatarUrl={avatarUrl}
+            onSignOut={askSignOut}
+          />
+        }
+      />
       <ConfirmDialog
         open={confirmingSignOut}
         title={voice.nav.signOutTitle}

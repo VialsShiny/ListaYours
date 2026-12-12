@@ -2,6 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { RowMenu } from "@/components/dashboard/RowMenu";
+import { Spinner } from "@/components/feedback/Spinner";
 import { SortableRow } from "@/components/dashboard/SortableRow";
 import { useSwipeReveal } from "@/hooks/use-swipe-reveal";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,7 @@ export type RowAction = {
   icon: LucideIcon;
   onSelect: () => void;
   destructive?: boolean;
+  busy?: boolean;
 };
 
 type SwipeRowProps = {
@@ -24,9 +26,9 @@ type SwipeRowProps = {
 };
 
 /**
- * One 44 px icon button per action plus the gap between them.
+ * One 44 px icon button per action plus the 16 px gaps between them (104 px for two).
  */
-export const REVEAL_WIDTH = 104;
+const revealWidth = (count: number) => count * 44 + (count - 1) * 16;
 
 /**
  * Sortable row whose content swipes left to uncover its actions. The drag handle (first child of
@@ -42,7 +44,7 @@ export function SwipeRow({
   className,
   children,
 }: SwipeRowProps) {
-  const swipe = useSwipeReveal(REVEAL_WIDTH);
+  const swipe = useSwipeReveal(revealWidth(actions.length));
 
   return (
     <SortableRow id={id} handleLabel={handleLabel} className={cn("swipe-row", className)}>
@@ -54,13 +56,15 @@ export function SwipeRow({
               type="button"
               className={cn("btn btn-icon", action.destructive && "text-accent")}
               aria-label={action.label}
+              aria-busy={action.busy || undefined}
+              disabled={action.busy}
               tabIndex={swipe.open ? 0 : -1}
               onClick={() => {
                 swipe.close();
                 action.onSelect();
               }}
             >
-              <action.icon aria-hidden="true" />
+              {action.busy ? <Spinner size="sm" /> : <action.icon aria-hidden="true" />}
             </button>
           ))}
         </div>

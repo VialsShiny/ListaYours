@@ -80,7 +80,10 @@ export function GiftFormDrawer({ open, gift, categories, store, onClose }: GiftF
         if (!nextOpen) onClose();
       }}
     >
-      <DrawerContent aria-describedby={undefined} className={phone ? "h-[calc(100dvh-64px)]" : ""}>
+      <DrawerContent
+        aria-describedby={undefined}
+        className={phone ? "h-[calc(100dvh-var(--space-8)-var(--tab-bar-h))]" : ""}
+      >
         <DrawerHeader>
           <DrawerTitle>
             {gift ? voice.dashboard.gifts.edit : voice.dashboard.gifts.add}

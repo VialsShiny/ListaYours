@@ -66,6 +66,15 @@ export function reorderGifts(ids: Id[]): Promise<OwnerGift[]> {
   });
 }
 
+export type UploadedImage = { id: string; url: string; width: number; height: number };
+
+/**
+ * Stores a gift picture (WebP or PNG body, 3 MB at most); `url` is site-relative.
+ */
+export function uploadGiftImage(image: Blob): Promise<UploadedImage> {
+  return apiFetch<UploadedImage>("/api/owner/images", { method: "POST", session, body: image });
+}
+
 export function scrapeProduct(
   url: string,
   strategy: ScrapeStrategy,
