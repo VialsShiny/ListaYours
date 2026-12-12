@@ -241,5 +241,11 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Failed: nothing caused by this change.
 - Remains: install and standalone behaviour on a real iPhone and Android device.
 
-## 35. Owner edit sheet on the public list — branch `feat/admin-sheet` (2026-12-12)
+## 35. Better white background cutout — branch `feat/bg-cutout` (2026-12-12)
+- Changed: `removeWhiteBackground` now flood-fills from the border against the median border colour, feathers the 1 px edge and de-spills it (decision 103); 3 new unit cases plus a 1024 px timing case.
+- Ran: vitest (37 files, 165 tests), typecheck, eslint, prettier, Playwright `background-tool.spec.ts` (2).
+- Passed: all.
+- Failed: nothing.
+- Remains: checking the cutout on real product photos (JPEG noise, shadows touching the border).
+## 36. Owner edit sheet on the public list — branch `feat/admin-sheet` (2026-12-12)
 - Changed: `components/wishlist/OwnerEditSheet.tsx` (owner-only "Modifier" button, bottom sheet of admin links), optional `action` slot in `WishlistHeader`, `list.edit` strings in both dictionaries (decision 103). Ran: vitest (165, `owner-edit-sheet.test.tsx` added), typecheck, eslint, prettier, `e2e/owner-edit-sheet.spec.ts` (5, 390/1280 light/dark + visitor) and the responsive `liste-proprietaire` cases (17), all green.
