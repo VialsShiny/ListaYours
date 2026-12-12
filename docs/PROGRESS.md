@@ -240,3 +240,10 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Passed: all; responsive 285/304 on the first run, the 19 timeouts (mocked API under load, none on `/hors-ligne`) passed on reruns.
 - Failed: nothing caused by this change.
 - Remains: install and standalone behaviour on a real iPhone and Android device.
+
+## 35. Better white background cutout — branch `feat/bg-cutout` (2026-12-12)
+- Changed: `removeWhiteBackground` now flood-fills from the border against the median border colour, feathers the 1 px edge and de-spills it (decision 103); 3 new unit cases plus a 1024 px timing case.
+- Ran: vitest (37 files, 165 tests), typecheck, eslint, prettier, Playwright `background-tool.spec.ts` (2).
+- Passed: all.
+- Failed: nothing.
+- Remains: checking the cutout on real product photos (JPEG noise, shadows touching the border).
