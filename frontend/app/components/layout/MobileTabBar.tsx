@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import {
   Bookmark,
   Gift,
@@ -21,6 +22,13 @@ type MobileTabBarProps = {
 };
 
 type Tab = { href: string; label: string; icon: LucideIcon };
+
+const GIFT_PAGE = /^\/l\/[^/]+\/c\//;
+
+/** The gift page keeps its own fixed action bar, so the tab bar steps aside there. */
+export function hidesTabBar(pathname: string | null): boolean {
+  return pathname !== null && GIFT_PAGE.test(pathname);
+}
 
 function tabsFor(role: NavRole, listHref: string | null): Tab[] {
   const t = voice.nav.tabs;
@@ -43,6 +51,12 @@ function tabsFor(role: NavRole, listHref: string | null): Tab[] {
  * `--tab-bar-h`, which the sticky bars, sheets, toasts and page padding sit above.
  */
 export function MobileTabBar({ role, listHref, pathname, menu }: MobileTabBarProps) {
+  const hidden = hidesTabBar(pathname);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-tab-bar-hidden", hidden);
+    return () => document.documentElement.removeAttribute("data-tab-bar-hidden");
+  }, [hidden]);
+  if (hidden) return null;
   return (
     <nav aria-label={voice.nav.tabs.label} className="tab-bar md:hidden">
       <ul className="tab-bar-list">

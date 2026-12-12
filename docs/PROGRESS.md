@@ -231,3 +231,4 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 | En-tête et menu plein écran | Marges 14 / 6 / 20 / 28 px | `--space-3`, `--space-2`, `--space-5`, `--space-6` |
 | Pied de page | `pb-10` (40 px) | `pb-8 md:pb-10` |
 | Tableau de bord | Débord de la barre collante `-mx-[16px]` codé en dur | `-mx-(--space-4)` (un `-mx-4` en rem débordait de 4 px avec le texte à 125 %) |
+- Follow-up: the tab bar is hidden on the gift page so the 300 × 640 contract (L2) passes again; `hidesTabBar` unit-tested, `list-300`, `background-tool` and `price-refresh` specs green (16/16).
