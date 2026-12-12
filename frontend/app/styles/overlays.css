@@ -59,12 +59,12 @@
   .ly-sheet-popup {
     position: fixed;
     inset-inline: 0;
-    bottom: var(--tab-bar-h);
+    bottom: 0;
     z-index: 51;
     display: flex;
     flex-direction: column;
-    max-height: calc(100dvh - var(--space-8) - var(--tab-bar-h));
-    padding-bottom: max(0px, env(safe-area-inset-bottom) - var(--tab-bar-h));
+    max-height: calc(100dvh - var(--space-8));
+    padding-bottom: env(safe-area-inset-bottom);
     background: var(--card);
     border-radius: var(--radius-panel) var(--radius-panel) 0 0;
     box-shadow: var(--shadow-sheet);
