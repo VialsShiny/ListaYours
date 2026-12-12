@@ -122,28 +122,6 @@
     transition-duration: 120ms;
   }
 
-  .ly-menu-popup {
-    position: fixed;
-    inset: 0;
-    z-index: 51;
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-3) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
-    background: var(--bg);
-    overflow-y: auto;
-    outline: none;
-    transition: opacity var(--dur-dialog) var(--ease-out);
-  }
-
-  .ly-menu-popup[data-starting-style],
-  .ly-menu-popup[data-ending-style] {
-    opacity: 0;
-  }
-
-  .ly-menu-popup[data-ending-style] {
-    transition-duration: 120ms;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .skeleton {
       animation: none;
