@@ -4,7 +4,7 @@
  * first, public gift photos stale-while-revalidate, and every other /api/* call (sessions,
  * reservations) goes straight to the network. Bump VERSION to drop every cache on the next visit.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `listayours-shell-${VERSION}`;
 const STATIC = `listayours-static-${VERSION}`;
 const IMAGES = `listayours-images-${VERSION}`;

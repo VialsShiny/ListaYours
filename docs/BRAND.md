@@ -1,9 +1,10 @@
 # Brand
 
-The mark is the letters **L** and **Y** with a gift box in front of them, drawn by hand as one
-SVG: geometric strokes of constant width (12 units on a 120 × 104 canvas, no rounding) that echo
-the display typefaces, monochrome ink, the red accent on the ribbon only. The gift box carries a
-background-coloured halo so it reads as sitting in front of the letters.
+The mark is a **gift box whose ribbon is tied into a heart**, drawn by hand as one SVG on a
+120 × 104 canvas: two flat ink rectangles (lid and body, 2–3 unit corners), a vertical ribbon and a
+heart on top, both in the red accent. No letters: the wordmark carries the name. It replaced the
+L + Y monogram on 2026-12-21 (decision 105); the heart says what the tagline says, « partagée avec
+ceux que j'aime ».
 
 | File | Use |
 |---|---|
@@ -22,10 +23,10 @@ cd frontend && node scripts/render-brand-icons.mjs
 
 ## Usage
 
-- Keep the mark monochrome: ink on the page background, or on-ink on an ink background. The red
-  stays on the ribbon.
-- Leave clear space of at least one stroke width around the mark; the minimum size is 24 px, at
-  which the bow still reads.
+- Keep the box monochrome: ink on the page background, or on-ink on an ink background. The red
+  stays on the ribbon and the heart.
+- Leave clear space of at least the ribbon width (8 units) around the mark; the minimum size is
+  24 px, at which the heart still reads.
 - The site header shows the `LISTAYOURS` wordmark (`--font-wordmark`), not the mark; the header
   is a shared component and gains the mark only once its owners add a slot for it.
 - The site is never indexed: every page sends `<meta name="robots" content="noindex, nofollow">`

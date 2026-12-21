@@ -249,3 +249,8 @@ GitHub pull requests merged into `feat/wishlist-platform`.
 - Remains: checking the cutout on real product photos (JPEG noise, shadows touching the border).
 ## 36. Owner edit sheet on the public list — branch `feat/admin-sheet` (2026-12-12)
 - Changed: `components/wishlist/OwnerEditSheet.tsx` (owner-only "Modifier" button, bottom sheet of admin links), optional `action` slot in `WishlistHeader`, `list.edit` strings in both dictionaries (decision 103). Ran: vitest (165, `owner-edit-sheet.test.tsx` added), typecheck, eslint, prettier, `e2e/owner-edit-sheet.spec.ts` (5, 390/1280 light/dark + visitor) and the responsive `liste-proprietaire` cases (17), all green.
+
+## 37. Heart-ribbon brand mark — branch `feat/brand-heart` (2026-12-21)
+- Changed: `frontend/public/logo.svg` and `app/icon.svg` (gift box, ribbon tied into a heart, no letters), `app/opengraph-image.tsx` (same geometry), `app/favicon.ico`, `public/apple-touch-icon.png` and `public/icons/*` regenerated with `scripts/render-brand-icons.mjs`, `public/sw.js` VERSION v2, `docs/BRAND.md` (decision 105).
+- Studies: eleven logo mockups on a private design canvas (A–F around the site theme, G–K in the Vercel idiom); D was chosen.
+- Remains: the header still shows the text wordmark, and the banner still uses the default `next/og` font.
