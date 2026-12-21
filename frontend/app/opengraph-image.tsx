@@ -28,21 +28,13 @@ export default function OpenGraphImage() {
       }}
     >
       <svg viewBox="0 0 120 104" width="300" height="260">
-        <g fill="none" stroke={INK} strokeWidth="12">
-          <path d="M18 12V68H52" />
-          <path d="M64 12L82 38L100 12M82 38V68" />
-        </g>
-        <g fill="#121212" stroke="#121212" strokeWidth="8" strokeLinejoin="round">
-          <rect x="46" y="66" width="32" height="28" rx="2" />
-          <rect x="42" y="54" width="40" height="12" rx="2" />
-        </g>
         <g fill={INK}>
-          <rect x="46" y="66" width="32" height="28" rx="2" />
-          <rect x="42" y="54" width="40" height="12" rx="2" />
+          <rect x="28" y="50" width="64" height="44" rx="3" />
+          <rect x="22" y="36" width="76" height="14" rx="2" />
         </g>
         <g fill={ACCENT}>
-          <rect x="59" y="54" width="6" height="40" />
-          <path d="M62 54C52 50 48 42 56 42c4 0 6 6 6 12 0-6 2-12 6-12 8 0 4 8-6 12Z" />
+          <rect x="56" y="36" width="8" height="58" />
+          <path d="M60 32C42 20 46 2 60 12C74 2 78 20 60 32Z" />
         </g>
       </svg>
       <div style={{ display: "flex", flexDirection: "column", gap: 24, flex: 1 }}>
